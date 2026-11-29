@@ -14,7 +14,7 @@ This repository is maintained as an independent static-site project completely d
 ### Key Architectural Highlights
 - **Application-Aligned Design Tokens:** Uses the exact startup dark theme palette from the Lirune desktop and Android applications (`#11151B` base background, `#171C24` surface, `#EEECF8` brand lilac, `#8DB7CC` accessible slate accent).
 - **Authentic Screenshots:** Uses real screenshots captured from live application runs of Lirune Reader for Windows and Android in device frames.
-- **Independent Release Channels:** Tracks Windows (`v5.6.2`) and Android (`v4.9.3`) independently from GitHub Releases.
+- **Independent Release Channels:** Tracks Windows (`v6.1.0`) and Android (`android-v5.1.0`) independently from GitHub Releases.
 - **Zero Third-Party Trackers:** No Google Analytics, cookies, or tracking pixels.
 
 ---

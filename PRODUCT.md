@@ -22,7 +22,7 @@ Visitors discovering Lirune for personal reading, literature, comic books, techn
 - Static site built with Astro and hosted on Google Firebase Hosting (Spark no-cost plan).
 - Clean, fast, accessible web architecture with zero unnecessary client-side runtime bloat.
 - Genuine screenshots from running Windows and Android builds only.
-- Strict independence of Windows and Android release versions (Windows v5.6.2, Android v4.9.3).
+- Strict independence of Windows and Android release versions (Windows v6.1.0, Android v5.1.0).
 - Must never claim unsupported features or display unreleased local dev builds as stable releases.
 
 ## Brand Commitments

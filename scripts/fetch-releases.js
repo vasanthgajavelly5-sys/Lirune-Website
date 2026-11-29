@@ -16,44 +16,40 @@ const OUT_FILE = path.resolve(__dirname, '../src/data/releases.json');
 const VERIFIED_FALLBACK = {
   lastUpdated: new Date().toISOString(),
   windows: {
-    version: "5.6.2",
-    tag: "v5.6.2",
-    name: "Lirune Reader 5.6.2 — Security Hardening, FB2 Sanitization & Windows Release",
-    releaseDate: "2026-10-27",
-    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v5.6.2",
-    installerUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v5.6.2/Lirune.Reader-5.6.2-Setup.exe",
-    installerFilename: "Lirune.Reader-5.6.2-Setup.exe",
-    appxUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v5.6.2/Lirune.Reader-5.6.2-Setup.appx",
-    appxFilename: "Lirune.Reader-5.6.2-Setup.appx",
-    sha256: "7e11f4f8512925aebe125d688cb2f1350078e928d58b105df746df845d354843",
-    appxSha256: "6d277cf50648819b3e8ce64b53be9ab9606fc6ff604153152a1a75acb2fe59ff",
+    version: "6.1.0",
+    tag: "v6.1.0",
+    name: "Lirune Reader 6.1.0 — Electron 45 Upgrade & Audited Release",
+    releaseDate: "2026-11-29",
+    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.1.0",
+    installerUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.1.0/Lirune.Reader-6.1.0-Setup.exe",
+    installerFilename: "Lirune.Reader-6.1.0-Setup.exe",
+    appxUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.1.0/Lirune.Reader-6.1.0-Setup.appx",
+    appxFilename: "Lirune.Reader-6.1.0-Setup.appx",
+    sha256: "4283643cbcb5647de91cb54b8c479640a3fd6f7c1956a7611be80aa8c3a8dd7e",
+    appxSha256: "0f3bd9bcaf7d467522aa212ad8ea701c0a2ca959445c7685dd46365ffc80753d",
     requirements: "Windows 10 / 11 (64-bit)",
     storeId: "9PDNFZ146HDX",
     storeUrl: "https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US",
     highlights: [
-      "Strict DOMPurify HTML sanitization for FB2, HTML, and Markdown formats",
-      "Unified rounded glass dropdowns across all settings tabs",
-      "Fullscreen reading immersion with auto-hiding navigation bars",
-      "Path traversal (Zip-Slip) guards and 512 MB file bounds check",
-      "Offline multi-format reader engine without telemetry"
+      "Electron 45.5.0 runtime with verified 9/9 E2E and 111 unit/integration tests",
+      "Verified live cover loading across EPUB, CBZ, FB2, PDF, and Continue Reading",
+      "Strict DOMPurify HTML sanitization and offline multi-format reader engine"
     ]
   },
   android: {
-    version: "4.9.3",
-    tag: "v4.9.3",
-    name: "Lirune Reader v4.9.3 — Scroll Engine v2 Exclusivity & Hardened Zero-Permission Release",
-    releaseDate: "2026-10-28",
-    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v4.9.3",
-    apkUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v4.9.3/Lirune-Reader-v4.9.3-release.apk",
-    apkFilename: "Lirune-Reader-v4.9.3-release.apk",
-    sha256: "f347c0658964e06467cba09d95d5dc7f66631f48b5615f7ac358e041d2a686c0",
-    requirements: "Android 8.0 (Oreo) or higher",
+    version: "5.1.0",
+    tag: "android-v5.1.0",
+    name: "Lirune Reader v5.1.0 — Expo SDK 58 & Verified Cover Loading Release",
+    releaseDate: "2026-11-29",
+    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.1.0",
+    apkUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.1.0/Lirune-Reader-v5.1.0-release.apk",
+    apkFilename: "Lirune-Reader-v5.1.0-release.apk",
+    sha256: "d4e8de6ec4c93261406e35ab70d8532c31ce90dbf93ca3a51005a839dbb1eb00",
+    requirements: "Android 7.0 (Nougat) or higher",
     highlights: [
-      "Scroll Engine v2 is now exclusive, delivering unified 60fps virtualized continuous scrolling",
-      "Zero internet permissions: android.permission.INTERNET permanently stripped from production release builds",
-      "Android Storage Access Framework (SAF) folder browsing and local SQLite storage",
-      "Offline Text-to-Speech (TTS) audio narration",
-      "Complete typography customization (line height, margins, letter spacing, font families)"
+      "Expo SDK 58 & React Native 0.88.1 upgrade with verified cover thumbnail loading",
+      "Zero internet permissions: android.permission.INTERNET permanently stripped from release builds",
+      "423/423 tests and 12-step Android emulator install/uninstall lifecycle verified"
     ]
   }
 };
