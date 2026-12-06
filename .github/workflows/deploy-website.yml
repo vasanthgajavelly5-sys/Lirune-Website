@@ -3,7 +3,7 @@ name: Deploy Lirune Website to Firebase Hosting
 on:
   push:
     branches:
-      - main
+      - master
   repository_dispatch:
     types: [new-lirune-release]
   workflow_dispatch:
@@ -27,6 +27,9 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Run Release Synchronisation Tests
+        run: npm run test:release-sync
+
       - name: Fetch Latest GitHub Releases & Build Website
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -35,10 +38,19 @@ jobs:
       - name: Run Website Quality & Route Verification
         run: npm run test:site
 
+      - name: Verify Firebase Service Account Secret Configured
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 == '' }}
+        run: |
+          echo "::error::Missing required GitHub secret FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 for Firebase project lirune-reader-1aa95."
+          exit 1
+
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 }}'
           channelId: live
-          projectId: lirune-reader
+          projectId: lirune-reader-1aa95
+
+      - name: Verify Live Production Website
+        run: node scripts/verify-live.mjs
