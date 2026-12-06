@@ -192,13 +192,14 @@ export async function syncReleases(releasesList, existingData = null, options = 
       tag: latestWinRelease.tag_name,
       name: latestWinRelease.name || `Lirune Reader ${winVer}`,
       releaseDate: (latestWinRelease.published_at || '').split('T')[0] || current.windows?.releaseDate || '2026-10-27',
+      fileSize: winExeAsset.size ? `${(winExeAsset.size / 1048576).toFixed(1)} MB` : (current.windows?.fileSize || ''),
       releaseUrl: latestWinRelease.html_url,
       installerUrl: winExeAsset.browser_download_url,
       installerFilename: winExeAsset.name,
-      appxUrl: winAppxAsset ? winAppxAsset.browser_download_url : (current.windows?.appxUrl || ''),
-      appxFilename: winAppxAsset ? winAppxAsset.name : (current.windows?.appxFilename || ''),
+      appxUrl: winAppxAsset ? winAppxAsset.browser_download_url : '',
+      appxFilename: winAppxAsset ? winAppxAsset.name : '',
       sha256: winSha || current.windows?.sha256 || '',
-      appxSha256: winAppxSha || current.windows?.appxSha256 || '',
+      appxSha256: winAppxSha || '',
       requirements: current.windows?.requirements || 'Windows 10 / 11 (64-bit)',
       storeId: current.windows?.storeId || '9PDNFZ146HDX',
       storeUrl: current.windows?.storeUrl || 'https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US',
@@ -213,8 +214,11 @@ export async function syncReleases(releasesList, existingData = null, options = 
 
     const winChanged = !current.windows ||
       newWin.version !== current.windows.version ||
+      newWin.name !== current.windows.name ||
       newWin.installerFilename !== current.windows.installerFilename ||
       newWin.installerUrl !== current.windows.installerUrl ||
+      (current.windows.fileSize && newWin.fileSize !== current.windows.fileSize) ||
+      (current.windows.appxUrl || '') !== newWin.appxUrl ||
       newWin.sha256 !== current.windows.sha256;
 
     if (winChanged) {
@@ -235,6 +239,7 @@ export async function syncReleases(releasesList, existingData = null, options = 
       tag: latestAndroidRelease.tag_name,
       name: latestAndroidRelease.name || `Lirune Reader v${androidVer}`,
       releaseDate: (latestAndroidRelease.published_at || '').split('T')[0] || current.android?.releaseDate || '2026-10-28',
+      fileSize: androidApkAsset.size ? `${(androidApkAsset.size / 1048576).toFixed(1)} MB` : (current.android?.fileSize || ''),
       releaseUrl: latestAndroidRelease.html_url,
       apkUrl: androidApkAsset.browser_download_url,
       apkFilename: androidApkAsset.name,
@@ -251,8 +256,10 @@ export async function syncReleases(releasesList, existingData = null, options = 
 
     const androidChanged = !current.android ||
       newAndroid.version !== current.android.version ||
+      newAndroid.name !== current.android.name ||
       newAndroid.apkFilename !== current.android.apkFilename ||
       newAndroid.apkUrl !== current.android.apkUrl ||
+      (current.android.fileSize && newAndroid.fileSize !== current.android.fileSize) ||
       newAndroid.sha256 !== current.android.sha256;
 
     if (androidChanged) {
