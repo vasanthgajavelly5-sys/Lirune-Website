@@ -69,9 +69,18 @@ jobs:
             echo "committed=false" >> $GITHUB_OUTPUT
           fi
 
+      - name: Check Firebase Deployment Credentials
+        id: firebase-creds
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 }}
+          FB_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          if [ -n "$SA_JSON" ]; then echo "has_sa=true" >> "$GITHUB_OUTPUT"; else echo "has_sa=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$FB_TOKEN" ]; then echo "has_token=true" >> "$GITHUB_OUTPUT"; else echo "has_token=false" >> "$GITHUB_OUTPUT"; fi
+
       - name: Deploy to Firebase Hosting
         id: firebase-deploy
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 != '' }}
+        if: steps.firebase-creds.outputs.has_sa == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
@@ -81,7 +90,7 @@ jobs:
 
       - name: Fallback Firebase Deploy via CLI Token (If Service Account Not Set)
         id: firebase-fallback
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 == '' && secrets.FIREBASE_TOKEN != '' }}
+        if: steps.firebase-creds.outputs.has_sa == 'false' && steps.firebase-creds.outputs.has_token == 'true'
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
@@ -89,7 +98,7 @@ jobs:
           npx firebase-tools deploy --only hosting --non-interactive --project lirune-reader-1aa95 --token "$FIREBASE_TOKEN"
 
       - name: Fail if No Firebase Deployment Credential Was Available
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 == '' && secrets.FIREBASE_TOKEN == '' }}
+        if: steps.firebase-creds.outputs.has_sa == 'false' && steps.firebase-creds.outputs.has_token == 'false'
         run: |
           echo "::error::Automated Firebase Hosting deployment is BLOCKED: configure GitHub Actions secret FIREBASE_SERVICE_ACCOUNT_LIRUNE_READER_1AA95 (for project lirune-reader-1aa95) under Settings -> Secrets and variables -> Actions."
           exit 1
