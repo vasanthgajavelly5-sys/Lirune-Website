@@ -1,9 +1,9 @@
-{
-  "lastUpdated": "2026-12-09T18:43:51.321Z",
+﻿{
+  "lastUpdated": "2026-12-09T19:06:48.936Z",
   "windows": {
     "version": "6.1.1",
     "tag": "v6.1.1",
-    "name": "Lirune Reader 6.1.1 — Bug Fixes, Legal Compliance & Verified Release",
+    "name": "Lirune Reader 6.1.1 â€” Bug Fixes, Legal Compliance & Verified Release",
     "releaseDate": "2026-12-06",
     "fileSize": "121.8 MB",
     "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.1.1",
@@ -11,13 +11,13 @@
     "installerFilename": "Lirune.Reader-6.1.1-Setup.exe",
     "appxUrl": "",
     "appxFilename": "",
-    "sha256": "bd70425a47e15879f41d2a6084a3296da5d60a87ed2c7c97e21b6ac7cb5fffc1",
+    "sha256": "533268b0642a4e44b75648619e2e6a77d4b9ff64d6d9e9187a47199869115ebe",
     "appxSha256": "",
     "requirements": "Windows 10 / 11 (64-bit)",
     "storeId": "9PDNFZ146HDX",
     "storeUrl": "https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US",
     "highlights": [
-      "Offline Legal Compliance: Bundled Third-Party Legal Notices, verified SPDX 2.3 SBOM, and pure-JS Outlook/PST parsing",
+      "Offline Legal Compliance: Bundled Third-Party Legal Notices, verified SPDX 2.3 SBOM, and pure-JS Outlook MSG parsing",
       "Smooth Auto-Scroll & Reader Controls: Verified deterministic play, pause, stop, and Read Aloud offline reader experience",
       "50+ Primary Formats Supported: Books, comics (EPUB, CBZ, CBR), PDF, Office, MOBI/AZW, FB2, DjVu, CHM, and more",
       "15 Beautiful Reading Themes: Seamless reading in dark mode, warm sepia, OLED black, and paper textures",
@@ -28,13 +28,13 @@
   "android": {
     "version": "5.1.1",
     "tag": "android-v5.1.1",
-    "name": "Lirune Reader v5.1.1 — Legal Compliance, Format Parity & Verified Upgrade Release",
+    "name": "Lirune Reader v5.1.1 â€” Legal Compliance, Format Parity & Verified Upgrade Release",
     "releaseDate": "2026-12-06",
     "fileSize": "66.5 MB",
     "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.1.1",
     "apkUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.1.1/Lirune-Reader-v5.1.1-release.apk",
     "apkFilename": "Lirune-Reader-v5.1.1-release.apk",
-    "sha256": "6ca2fa3624cee8dacbbd40c987d98845c5151cde3c42abe685d8c405cc6a413a",
+    "sha256": "55bbf877bf1da1d882fd08dc3ae985c9360613b51e1102c5238eb13e93922484",
     "requirements": "Android 7.0 (Nougat) or higher",
     "highlights": [
       "Offline Legal Compliance & Parity: Bundled offline Third-Party Legal Notices and pure-JS format parsers across 50+ formats",
