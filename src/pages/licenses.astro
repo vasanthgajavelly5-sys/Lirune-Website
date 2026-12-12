@@ -4,10 +4,12 @@ import config from '../data/config.json';
 
 const thirdPartyNotices = [
   { name: 'PDF.js', license: 'Apache-2.0', desc: 'Mozilla PDF parsing and rendering engine' },
+  { name: 'pdf-lib', license: 'MIT', desc: 'Client-side visual signature embedding and separate signed PDF export' },
   { name: 'DOMPurify', license: 'Apache-2.0 / MPL-2.0', desc: 'Strict HTML sanitization for FB2, HTML, and Markdown' },
-  { name: 'JSZip', license: 'MIT', desc: 'Archive decompression and Zip-Slip protection' },
+  { name: 'JSZip', license: 'MIT (MIT OR GPL-3.0-or-later)', desc: 'Archive decompression and Zip-Slip protection' },
+  { name: 'libheif-js', license: 'LGPL-3.0', desc: 'HEIC/HEIF image decoder packaged with Windows release' },
   { name: 'SQLite', license: 'Public Domain', desc: 'Embedded relational database for local library storage' },
-  { name: 'epubjs', license: 'FreeBSD', desc: 'EPUB 2 / 3 container parsing and spine mapping' }
+  { name: 'epubjs', license: 'BSD-2-Clause', desc: 'EPUB 2 / 3 container parsing and spine mapping' }
 ];
 ---
 
@@ -62,7 +64,9 @@ const thirdPartyNotices = [
     <!-- Third-Party Notices -->
     <section class="third-party-section">
       <h2>Third-Party Open Source Notices</h2>
-      <p>Lirune Reader incorporates several outstanding open-source libraries and rendering engines:</p>
+      <p>
+        Complete third-party notices, full individual license texts, and SPDX 2.3 SBOM manifests are published on our <a href="/legal/third-party-notices">Legal Third-Party Notices</a> and <a href="/legal/licenses">Licenses & SBOMs</a> pages, and remain bundled inside every release package.
+      </p>
 
       <div class="notices-list">
         {thirdPartyNotices.map(n => (

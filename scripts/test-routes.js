@@ -18,6 +18,10 @@ const expectedPages = [
   'faq/index.html',
   'privacy/index.html',
   'licenses/index.html',
+  'legal/index.html',
+  'legal/third-party-notices/index.html',
+  'legal/licenses/index.html',
+  'legal/privacy/index.html',
   'support/index.html',
   '404.html'
 ];
@@ -171,7 +175,7 @@ if (fs.existsSync(sitemapPath)) {
     locs.push(locMatch[1]);
   }
 
-  assert(locs.length === 11, `sitemap.xml contains exactly 11 canonical routes (found ${locs.length})`);
+  assert(locs.length === 15, `sitemap.xml contains exactly 15 canonical routes (found ${locs.length})`);
 
   for (const loc of locs) {
     assert(loc.startsWith(CANONICAL_DOMAIN), `Sitemap loc uses ${CANONICAL_DOMAIN}: ${loc}`);
@@ -225,9 +229,14 @@ for (const page of expectedPages) {
 }
 
 for (const link of internalLinks) {
-  const clean = link === '/' ? 'index.html' : `${link.replace(/^\//, '').replace(/\/$/, '')}/index.html`;
+  const relFile = link.replace(/^\//, '');
+  const clean = link === '/' ? 'index.html' : `${relFile.replace(/\/$/, '')}/index.html`;
   const targetPath = path.join(DIST, clean);
-  assert(fs.existsSync(targetPath), `Internal link resolves to valid page: ${link} -> ${clean}`);
+  const directFilePath = relFile ? path.join(DIST, relFile) : targetPath;
+  assert(
+    fs.existsSync(targetPath) || (fs.existsSync(directFilePath) && fs.statSync(directFilePath).isFile()),
+    `Internal link resolves to valid page or asset: ${link}`
+  );
 }
 
 console.log(`\n========================================`);

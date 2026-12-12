@@ -70,5 +70,23 @@
     "question": "How can I back up my reading data?",
     "a": "In Lirune Settings under 'Storage & Maintenance', click 'Export Library Backup' to save all book metadata, collections, bookmarks, and notes into a single portable JSON file that can be restored on any device.",
     "answer": "In Lirune Settings under 'Storage & Maintenance', click 'Export Library Backup' to save all book metadata, collections, bookmarks, and notes into a single portable JSON file that can be restored on any device."
+  },
+  {
+    "q": "Can I open a book without importing it into my Library?",
+    "question": "Can I open a book without importing it into my Library?",
+    "a": "Yes. Use Open / Open Directly on Windows or Android (or tap a file in Android Folders) to read directly from disk or storage access without permanently adding it to your Library database.",
+    "answer": "Yes. Use Open / Open Directly on Windows or Android (or tap a file in Android Folders) to read directly from disk or storage access without permanently adding it to your Library database."
+  },
+  {
+    "q": "How does offline PDF signing work?",
+    "question": "How does offline PDF signing work?",
+    "a": "Lirune lets you draw a signature or import a PNG/JPEG image, position and resize it on any page, and save a separate signed PDF copy locally without altering the original file. Signatures are visual image marks (non-PKI) and stay 100% offline.",
+    "answer": "Lirune lets you draw a signature or import a PNG/JPEG image, position and resize it on any page, and save a separate signed PDF copy locally without altering the original file. Signatures are visual image marks (non-PKI) and stay 100% offline."
+  },
+  {
+    "q": "Where can I inspect full third-party legal notices and licenses?",
+    "question": "Where can I inspect full third-party legal notices and licenses?",
+    "a": "Every Windows and Android package includes bundled license files, and full searchable notices plus SPDX 2.3 SBOMs are published at https://lirune-reader.web.app/legal and https://lirune-reader.web.app/legal/third-party-notices.",
+    "answer": "Every Windows and Android package includes bundled license files, and full searchable notices plus SPDX 2.3 SBOMs are published at https://lirune-reader.web.app/legal and https://lirune-reader.web.app/legal/third-party-notices."
   }
 ]

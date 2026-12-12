@@ -1,0 +1,132 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import config from '../../data/config.json';
+
+const noticesPath = path.resolve(process.cwd(), 'public/legal/THIRD_PARTY_NOTICES.md');
+const rawNotices = fs.existsSync(noticesPath)
+  ? fs.readFileSync(noticesPath, 'utf-8')
+  : 'THIRD_PARTY_NOTICES.md not found during build.';
+
+const keyComponents = [
+  { name: 'pdfjs-dist', version: '4.10.38', license: 'Apache-2.0', owner: 'Mozilla and individual contributors', scope: 'PDF engine (Windows & Android)' },
+  { name: 'pdf-lib', version: '1.17.1', license: 'MIT', owner: 'Andrew Dillon', scope: 'Local image PDF signing (Windows & Android)' },
+  { name: 'jszip', version: '3.10.2', license: 'MIT (chosen from MIT OR GPL-3.0-or-later)', owner: 'Stuart Knightley et al.', scope: 'EPUB/CBZ/DOCX archive handling' },
+  { name: 'libheif-js', version: '1.23.5', license: 'LGPL-3.0', owner: 'libheif contributors', scope: 'HEIC/HEIF image decoding (Windows)' },
+  { name: 'DOMPurify', version: '3.x', license: 'Apache-2.0 / MPL-2.0', owner: 'Cure53', scope: 'Strict HTML/FB2/Markdown sanitization' },
+  { name: 'Electron', version: '41.x', license: 'MIT', owner: 'Electron contributors & GitHub', scope: 'Windows desktop runtime' },
+];
+---
+
+<BaseLayout
+  title="Third-Party Legal Notices — Lirune Reader"
+  description="Full third-party open-source attributions, versions, license identifiers, and copyright notices for Lirune Reader."
+  canonicalPath="/legal/third-party-notices"
+>
+  <div class="site-container site-container--narrow section-spacing">
+    <div class="section-header">
+      <a href="/legal" class="back-link">← Back to Legal Hub</a>
+      <h1>Third-Party Legal Notices</h1>
+      <p>
+        Authoritative attributions synchronized from Lirune Reader&apos;s release compliance manifest and per-platform SPDX 2.3 SBOMs (zero <code>NOASSERTION</code> entries).
+      </p>
+      <div class="actions-row">
+        <a href="/legal/THIRD_PARTY_NOTICES.md" class="btn btn-primary">Download Raw Notices (.md)</a>
+        <a href="/legal/licenses" class="btn btn-secondary">Individual License Texts & SBOMs</a>
+      </div>
+    </div>
+
+    <section class="surface-card table-card">
+      <h2>Key Packaged Components & Dual-License Selections</h2>
+      <div class="table-wrap">
+        <table class="legal-table">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Version</th>
+              <th>License Selected</th>
+              <th>Copyright / Maintainer</th>
+              <th>Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            {keyComponents.map((c) => (
+              <tr>
+                <td><strong>{c.name}</strong></td>
+                <td class="font-mono">{c.version}</td>
+                <td>{c.license}</td>
+                <td>{c.owner}</td>
+                <td>{c.scope}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="surface-card raw-notices-card">
+      <div class="raw-header">
+        <h2>Complete Packaged Notices (<code>THIRD_PARTY_NOTICES.md</code>)</h2>
+        <a href={config.githubRepo} target="_blank" rel="noopener noreferrer">Source Repository ↗</a>
+      </div>
+      <pre class="notices-pre">{rawNotices}</pre>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    margin-bottom: var(--sp-3);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+  .table-card, .raw-notices-card {
+    padding: clamp(20px, 4vw, 32px);
+    margin-bottom: var(--sp-6);
+  }
+  .table-card h2, .raw-notices-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: var(--sp-4);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .legal-table th, .legal-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .raw-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+  .notices-pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    padding: var(--sp-4);
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary, rgba(127,127,127,0.06));
+    max-height: 70vh;
+    overflow: auto;
+  }
+</style>

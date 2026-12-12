@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import config from '../../data/config.json';
+import releases from '../../data/releases.json';
+---
+
+<BaseLayout
+  title="Legal Hub, Licensing & Compliance — Lirune Reader"
+  description="Official licensing, GPL-3.0 copyleft notice, corresponding source packages, third-party notices, SPDX SBOMs, and privacy architecture for Lirune Reader."
+  canonicalPath="/legal"
+>
+  <div class="site-container site-container--narrow section-spacing">
+    <div class="section-header">
+      <span class="badge badge-success">Legal & Compliance</span>
+      <h1>Lirune Legal & Licensing Hub</h1>
+      <p>
+        Authoritative licensing, third-party software disclosures, corresponding source archives, and privacy architecture for Lirune Reader across Windows ({releases.windows.version}) and Android ({releases.android.version}).
+      </p>
+    </div>
+
+    <div class="legal-grid">
+      <a href="/legal/third-party-notices" class="legal-card surface-card">
+        <span class="legal-tag">Notices</span>
+        <h2>Third-Party Software Notices</h2>
+        <p>Complete attributions, library versions, dual-license selections (JSZip MIT), and upstream source disclosures packaged inside Windows and Android releases.</p>
+        <span class="legal-cta">Read Third-Party Notices →</span>
+      </a>
+
+      <a href="/legal/licenses" class="legal-card surface-card">
+        <span class="legal-tag">Full Texts</span>
+        <h2>Individual License Files & SBOMs</h2>
+        <p>Direct public downloads for GNU GPL-3.0, LGPL-3.0, Apache-2.0, MIT, BSD license texts, plus per-platform SPDX 2.3 Software Bills of Materials.</p>
+        <span class="legal-cta">Browse License Files →</span>
+      </a>
+
+      <a href="/legal/privacy" class="legal-card surface-card">
+        <span class="legal-tag">Zero Telemetry</span>
+        <h2>Privacy Policy</h2>
+        <p>Local library storage, progress/annotations, Direct Open handling, offline PDF image signing, and Android stripped network permissions.</p>
+        <span class="legal-cta">Read Privacy Policy →</span>
+      </a>
+
+      <a href={config.githubRepo} target="_blank" rel="noopener noreferrer" class="legal-card surface-card">
+        <span class="legal-tag">GPL-3.0-only</span>
+        <h2>Corresponding Source & Builds</h2>
+        <p>Lirune Reader is GNU GPL-3.0-only. Complete corresponding source code, lockfiles, Gradle build configs, and release checksums live in our public repository.</p>
+        <span class="legal-cta">View Source Repository ↗</span>
+      </a>
+    </div>
+
+    <section class="surface-card legal-summary-box">
+      <h2>Release-Specific Legal Information</h2>
+      <ul class="privacy-bullets" role="list">
+        <li><strong>Windows (v{releases.windows.version}):</strong> Distributed under GNU GPL-3.0-only. Packaged ASAR includes <code>LICENSE</code>, <code>THIRD_PARTY_NOTICES.md</code>, and <code>licenses/*</code> (including LGPL-3.0 notice for <code>libheif-js@1.23.5</code> and MIT notice for <code>pdf-lib@1.17.1</code>).</li>
+        <li><strong>Android (v{releases.android.version}):</strong> Distributed via GitHub under GNU GPL-3.0-only. Packaged APK includes <code>assets/legal/THIRD_PARTY_NOTICES.md</code>, <code>LICENSE</code>, and per-component license files.</li>
+        <li><strong>iOS (5.1.0 — Paused):</strong> Device distribution is currently paused; iOS open-source compliance assets remain synchronized with shared source.</li>
+      </ul>
+      <div class="legal-actions">
+        <a href="/legal/THIRD_PARTY_NOTICES.md" class="btn btn-secondary">Download THIRD_PARTY_NOTICES.md</a>
+        <a href="/legal/LICENSE.txt" class="btn btn-secondary">Download GPL-3.0 LICENSE</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .legal-card {
+    padding: clamp(20px, 3vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .legal-card:hover {
+    transform: translateY(-2px);
+  }
+  .legal-tag {
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .legal-card h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .legal-card p {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0;
+    flex: 1;
+  }
+  .legal-cta {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .legal-summary-box {
+    padding: clamp(22px, 4vw, 32px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .legal-summary-box h2 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .privacy-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .legal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-2);
+  }
+</style>

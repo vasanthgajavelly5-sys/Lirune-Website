@@ -1,0 +1,112 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const licDir = path.resolve(process.cwd(), 'public/legal/licenses');
+const licenseFiles = fs.existsSync(licDir)
+  ? fs.readdirSync(licDir).filter((f) => f !== 'THIRD_PARTY_NOTICES.md').sort()
+  : [];
+
+const sbomDir = path.resolve(process.cwd(), 'public/legal/sbom');
+const sbomFiles = fs.existsSync(sbomDir)
+  ? fs.readdirSync(sbomDir).filter((f) => f.endsWith('.json')).sort()
+  : [];
+---
+
+<BaseLayout
+  title="Individual License Files & SPDX SBOMs — Lirune Reader"
+  description="Browse and download individual open-source license texts and SPDX 2.3 SBOM manifests distributed with Lirune Reader."
+  canonicalPath="/legal/licenses"
+>
+  <div class="site-container site-container--narrow section-spacing">
+    <div class="section-header">
+      <a href="/legal" class="back-link">← Back to Legal Hub</a>
+      <h1>Individual Licenses & SBOM Manifests</h1>
+      <p>
+        Every Lirune Windows installer and Android APK remains self-contained with its required license files inside the package. This page provides direct web access to the same license texts and SPDX 2.3 Software Bills of Materials.
+      </p>
+    </div>
+
+    <section class="surface-card lic-section">
+      <h2>Application Copyleft License</h2>
+      <p class="lic-desc">Lirune Reader itself is licensed under GNU GPL-3.0-only.</p>
+      <div class="lic-actions">
+        <a href="/legal/LICENSE.txt" class="btn btn-primary">Download GNU GPL-3.0 (LICENSE.txt)</a>
+        <a href="/legal/THIRD_PARTY_NOTICES.md" class="btn btn-secondary">Download THIRD_PARTY_NOTICES.md</a>
+      </div>
+    </section>
+
+    <section class="surface-card lic-section">
+      <h2>Third-Party License Texts ({licenseFiles.length})</h2>
+      <ul class="file-list" role="list">
+        {licenseFiles.map((file) => (
+          <li class="file-row">
+            <span class="font-mono">{file}</span>
+            <a href={`/legal/licenses/${file}`} class="file-link">Open / Download →</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="surface-card lic-section">
+      <h2>SPDX 2.3 Software Bills of Materials ({sbomFiles.length})</h2>
+      <ul class="file-list" role="list">
+        {sbomFiles.map((file) => (
+          <li class="file-row">
+            <span class="font-mono">{file}</span>
+            <a href={`/legal/sbom/${file}`} class="file-link">Download JSON →</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    margin-bottom: var(--sp-3);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lic-section {
+    padding: clamp(20px, 4vw, 30px);
+    margin-bottom: var(--sp-6);
+  }
+  .lic-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: var(--sp-3);
+  }
+  .lic-desc {
+    color: var(--text-secondary);
+    margin-bottom: var(--sp-4);
+  }
+  .lic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .file-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+  }
+  .file-link {
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

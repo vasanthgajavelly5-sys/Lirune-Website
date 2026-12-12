@@ -79,8 +79,22 @@
     "points": [
       "Scroll Engine v2 provides unified continuous reading across books",
       "Network permission permanently stripped: android.permission.INTERNET removed",
-      "Android Storage Access Framework (SAF) folder browsing and direct imports",
+      "Android Storage Access Framework (SAF) folder browsing and Direct Open without forcing imports",
       "Built-in offline text-to-speech audio narration with speed controls"
+    ]
+  },
+  {
+    "id": "pdf-signing-direct-open",
+    "title": "Offline PDF signing, Direct Open & queue control",
+    "summary": "Place visual drawn or PNG/JPEG signatures onto any PDF page locally, open files directly without importing, and stop or filter bulk import batches cleanly.",
+    "screenshot": "/images/screenshots/win-reader-pdf.png",
+    "screenshotAlt": "Lirune Reader PDF workspace supporting visual image signing and offline controls",
+    "platform": "Windows & Android",
+    "points": [
+      "Draw signatures or import PNG/JPEG images and save a separate signed PDF copy locally (visual image signature, non-PKI)",
+      "Direct Open lets you read files straight from disk or Android SAF without adding permanent library entries",
+      "Two-option Import Queue control: Stop & load only imported, Cancel entirely with rollback, plus Successfully Imported filtering",
+      "Interactive collapsible JSON page cards rendered through a strict sanitized bridge"
     ]
   }
 ]

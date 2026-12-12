@@ -1,9 +1,9 @@
-﻿{
-  "lastUpdated": "2026-12-09T19:06:48.936Z",
+{
+  "lastUpdated": "2026-12-12T13:15:59.997Z",
   "windows": {
     "version": "6.1.1",
     "tag": "v6.1.1",
-    "name": "Lirune Reader 6.1.1 â€” Bug Fixes, Legal Compliance & Verified Release",
+    "name": "Lirune Reader 6.1.1 — Bug Fixes, Legal Compliance & Verified Release",
     "releaseDate": "2026-12-06",
     "fileSize": "121.8 MB",
     "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.1.1",
@@ -28,7 +28,7 @@
   "android": {
     "version": "5.1.1",
     "tag": "android-v5.1.1",
-    "name": "Lirune Reader v5.1.1 â€” Legal Compliance, Format Parity & Verified Upgrade Release",
+    "name": "Lirune Reader v5.1.1 — Legal Compliance, Format Parity & Verified Upgrade Release",
     "releaseDate": "2026-12-06",
     "fileSize": "66.5 MB",
     "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.1.1",

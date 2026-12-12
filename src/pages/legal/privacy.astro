@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import config from '../../data/config.json';
+---
+
+<BaseLayout
+  title="Privacy Policy — Lirune Reader"
+  description="Verified offline-first privacy policy for Lirune Reader: local book storage, reading progress, annotations, Direct Open, local PDF visual signing, and zero telemetry."
+  canonicalPath="/legal/privacy"
+>
+  <div class="site-container site-container--narrow section-spacing">
+    <div class="section-header">
+      <a href="/legal" class="back-link">← Back to Legal Hub</a>
+      <h1>Privacy Policy</h1>
+      <p class="privacy-subtitle">Effective Date: December 2026. Your books, reading progress, annotations, and visual PDF signatures stay strictly on your device.</p>
+    </div>
+
+    <article class="privacy-content-card surface-card">
+      <section class="privacy-section-block">
+        <h2>1. Zero Telemetry & Zero Cloud Accounts</h2>
+        <p>Lirune Reader does not collect analytics, usage telemetry, crash uploads, or account credentials.</p>
+        <ul class="privacy-bullets" role="list">
+          <li><strong>No Accounts:</strong> Launch and read immediately with zero login or registration.</li>
+          <li><strong>Zero Remote Tracking:</strong> No analytics SDKs, advertising IDs, or remote reading telemetry.</li>
+        </ul>
+      </section>
+
+      <section class="privacy-section-block">
+        <h2>2. Local Library, Direct Open, and Preferences</h2>
+        <ul class="privacy-bullets" role="list">
+          <li><strong>Local Storage:</strong> Imported books, reading progress, bookmarks, highlights, notes, and reader preferences are saved locally in IndexedDB/filesystem (Windows) or SQLite + app sandbox (Android).</li>
+          <li><strong>Direct Open Without Importing:</strong> Opening a document directly reads it from disk or your Android SAF URI without creating a permanent library database entry. For Android <code>content://</code> URIs where seekable access is needed, only a bounded temporary cache is used.</li>
+        </ul>
+      </section>
+
+      <section class="privacy-section-block">
+        <h2>3. Offline Visual PDF Signing</h2>
+        <ul class="privacy-bullets" role="list">
+          <li><strong>100% On-Device:</strong> Drawn canvas strokes and imported PNG/JPEG signatures are embedded locally via <code>pdf-lib</code> and saved as a separate signed PDF copy without modifying your original document.</li>
+          <li><strong>Non-PKI Disclosure:</strong> Signatures placed by Lirune are visual image marks and do not contact certificate authorities or timestamp servers.</li>
+        </ul>
+      </section>
+
+      <section class="privacy-section-block">
+        <h2>4. Android Permissions & External Links</h2>
+        <ul class="privacy-bullets" role="list">
+          <li><strong>No Network Permission:</strong> The production Android APK strips <code>android.permission.INTERNET</code> from its merged manifest and uses Android Storage Access Framework (SAF) instead of broad All-Files access.</li>
+          <li><strong>Optional External Links:</strong> External links on the About screen (website, privacy policy, or Buy Me a Coffee) only open your system browser when you explicitly tap or confirm them.</li>
+        </ul>
+        <div class="privacy-action-row">
+          <a href={config.githubRepo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Inspect Source on GitHub ↗</a>
+          <a href="/legal/third-party-notices" class="btn btn-secondary">View Third-Party Notices</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .back-link { display: inline-block; margin-bottom: var(--sp-3); font-weight: 600; text-decoration: none; }
+  .privacy-subtitle { font-size: 1.02rem; color: var(--text-secondary); }
+  .privacy-content-card { padding: clamp(24px, 5vw, 44px); display: flex; flex-direction: column; gap: var(--sp-7); }
+  .privacy-section-block { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .privacy-section-block h2 { font-size: 1.25rem; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--border-subtle); }
+  .privacy-section-block p { color: var(--text-secondary); line-height: 1.65; }
+  .privacy-bullets { display: flex; flex-direction: column; gap: var(--sp-2); padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.6; }
+  .privacy-action-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-2); }
+</style>

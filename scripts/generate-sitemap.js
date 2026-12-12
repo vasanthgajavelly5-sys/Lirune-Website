@@ -26,6 +26,10 @@ const routes = [
   { path: 'faq', file: 'faq.astro', priority: '0.8', changefreq: 'monthly' },
   { path: 'privacy', file: 'privacy.astro', priority: '0.7', changefreq: 'monthly' },
   { path: 'licenses', file: 'licenses.astro', priority: '0.6', changefreq: 'monthly' },
+  { path: 'legal', file: 'legal/index.astro', priority: '0.7', changefreq: 'monthly' },
+  { path: 'legal/third-party-notices', file: 'legal/third-party-notices.astro', priority: '0.6', changefreq: 'monthly' },
+  { path: 'legal/licenses', file: 'legal/licenses.astro', priority: '0.6', changefreq: 'monthly' },
+  { path: 'legal/privacy', file: 'legal/privacy.astro', priority: '0.7', changefreq: 'monthly' },
   { path: 'support', file: 'support.astro', priority: '0.8', changefreq: 'monthly' }
 ];
 
