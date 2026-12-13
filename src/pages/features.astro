@@ -11,10 +11,10 @@ import config from '../data/config.json';
 >
   <div class="site-container section-spacing">
     <!-- Header -->
-    <div class="section-header section-header--center" data-reveal>
-      <span class="badge badge-success">Engine & Capabilities</span>
+    <div class="section-header section-header--center section-header--wide" data-reveal>
+      <span class="badge badge-success">Capabilities</span>
       <h1>Crafted for the art of reading</h1>
-      <p>Lirune combines a high-performance offline rendering engine with deliberate, calm design to create the optimal environment for your personal digital library.</p>
+      <p>Lirune Reader pairs fast offline reading with a calm, customizable interface built around your personal library.</p>
     </div>
 
     <!-- Core 6-Feature Cards Grid -->
@@ -34,17 +34,17 @@ import config from '../data/config.json';
             Reading on a wide computer display should feel like holding an open book, not scrolling a web document. Lirune calculates aspect ratios automatically to present authentic two-column spreads with balanced gutters and genuine page turns.
           </p>
           <p class="feature-subtext">
-            On mobile devices, <strong>Scroll Engine v2</strong> virtualizes chapter DOM nodes to sustain steady 60fps scrolling across 1,000+ page books while consuming minimal battery and RAM.
+            On phones and tablets, smooth page virtualization keeps 1,000+ page volumes responsive at 60fps without draining your battery.
           </p>
 
           <div class="feature-highlights">
             <div class="highlight-item">
               <span class="highlight-bullet">✓</span>
-              <span>Automatic dual-column spreads on wide desktop displays</span>
+              <span>Automatic two-column book spreads on wide desktop displays</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-bullet">✓</span>
-              <span>Smooth virtualized continuous vertical flow on Android</span>
+              <span>Smooth continuous vertical flow on Android</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-bullet">✓</span>
@@ -55,7 +55,7 @@ import config from '../data/config.json';
           <div class="feature-tags-wrap" aria-label="Feature capabilities">
             <span class="feature-pill">Dual-page spread</span>
             <span class="feature-pill">Continuous vertical flow</span>
-            <span class="feature-pill">Scroll Engine v2</span>
+            <span class="feature-pill">60fps scrolling</span>
             <span class="feature-pill">Fullscreen immersion (F11)</span>
           </div>
         </div>
@@ -158,13 +158,13 @@ import config from '../data/config.json';
             Locate quotes and references across thousands of pages instantly. The built-in search engine indexes book content locally, highlighting exact occurrences and providing context preview snippets so you can jump to chapters in a single click.
           </p>
           <p class="feature-subtext">
-            Organize your reading with a multi-level Table of Contents drawer, persistent bookmarks, and custom notes stored directly in your local SQLite library database.
+            Organize your reading with a multi-level Table of Contents drawer, persistent bookmarks, and custom notes saved locally on your device.
           </p>
 
           <div class="feature-highlights">
             <div class="highlight-item">
               <span class="highlight-bullet">✓</span>
-              <span>Fast local keyword indexing with contextual preview snippets</span>
+              <span>Fast offline keyword search with context preview snippets</span>
             </div>
             <div class="highlight-item">
               <span class="highlight-bullet">✓</span>
@@ -172,15 +172,15 @@ import config from '../data/config.json';
             </div>
             <div class="highlight-item">
               <span class="highlight-bullet">✓</span>
-              <span>Persistent bookmarks and reading progress preserved locally</span>
+              <span>Bookmarks, highlights, and reading progress saved locally</span>
             </div>
           </div>
 
           <div class="feature-tags-wrap" aria-label="Search capabilities">
-            <span class="feature-pill">Contextual search snippets</span>
+            <span class="feature-pill">Search snippets</span>
             <span class="feature-pill">Multi-level TOC</span>
             <span class="feature-pill">Highlights & Notes</span>
-            <span class="feature-pill">Local SQLite storage</span>
+            <span class="feature-pill">Offline bookmarks</span>
           </div>
         </div>
 
@@ -226,30 +226,30 @@ import config from '../data/config.json';
             <div class="security-card">
               <div class="security-card-header">
                 <span class="security-icon">🛡️</span>
-                <strong>DOMPurify HTML Sanitization</strong>
+                <strong>Safe Document Isolation</strong>
               </div>
-              <p>Strips malicious inline scripts, event listeners, and iframe attack vectors from FB2, HTML, and Markdown books before rendering.</p>
+              <p>Automatically strips active scripts and unsafe markup from ebooks, HTML files, and Markdown before opening them.</p>
             </div>
             <div class="security-card">
               <div class="security-card-header">
                 <span class="security-icon">🔒</span>
-                <strong>Zip-Slip Path Traversal Protection</strong>
+                <strong>Archive Path Protection</strong>
               </div>
-              <p>Rejects crafted archives attempting to extract files outside sandbox boundaries during book import.</p>
+              <p>Blocks malformed ZIP and comic archives that try to extract files outside your safe reading folder.</p>
             </div>
             <div class="security-card">
               <div class="security-card-header">
                 <span class="security-icon">⚡</span>
-                <strong>512 MB File Bounds Check</strong>
+                <strong>Memory & Bomb Safeguards</strong>
               </div>
-              <p>Guards against zip-bomb decompression attacks and denial-of-service memory exhaustion.</p>
+              <p>Enforces safe extraction size limits so oversized or corrupted archives cannot freeze your device.</p>
             </div>
             <div class="security-card">
               <div class="security-card-header">
                 <span class="security-icon">🚫</span>
-                <strong>Zero Network Telemetry</strong>
+                <strong>Offline by Default</strong>
               </div>
-              <p>No tracking SDKs, no external analytics pings, and android.permission.INTERNET permanently stripped.</p>
+              <p>Zero analytics, zero tracking scripts, and Android release builds ship without internet permissions.</p>
             </div>
           </div>
         </div>

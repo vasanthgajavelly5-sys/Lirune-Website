@@ -1,9 +1,11 @@
 {
+  "studioName": "Lirune Dev",
+  "studioTagline": "Independent, offline-first software built for calm focus.",
   "name": "Lirune Reader",
   "shortName": "Lirune",
   "tagline": "A calm, private home for your library on Windows and Android.",
   "subtitle": "Your books. Your library. Your way.",
-  "description": "The official open-source, offline-focused ebook and document reader for Windows and Android. Supports 50+ formats with zero telemetry and total privacy.",
+  "description": "Lirune Dev builds private, offline-first reading software. Lirune Reader supports 50+ formats, virtual archive folders, and local PDF signing on Windows and Android with zero telemetry.",
   "siteUrl": "https://lirune-reader.web.app",
   "author": "Vasanth Gajavelly",
   "license": "GPL-3.0",

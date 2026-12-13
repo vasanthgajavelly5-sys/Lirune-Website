@@ -100,12 +100,13 @@ for (const page of expectedPages) {
         const websiteData = parsed['@graph'].filter(item => item['@type'] === 'WebSite');
         assert(websiteData.length === 1, 'Homepage has exactly one WebSite structured-data item');
         if (websiteData.length === 1) {
-          assert(websiteData[0].name === 'Lirune Reader', 'WebSite structured data names Lirune Reader');
+          assert(websiteData[0].name === 'Lirune Dev', 'WebSite structured data names Lirune Dev umbrella');
           assert(
             Array.isArray(websiteData[0].alternateName) &&
               websiteData[0].alternateName.includes('Lirune') &&
+              websiteData[0].alternateName.includes('Lirune Reader') &&
               websiteData[0].alternateName.includes('lirune-reader.web.app'),
-            'WebSite structured data includes Lirune and hostname alternateNames'
+            'WebSite structured data includes Lirune, Lirune Reader, and hostname alternateNames'
           );
           assert(websiteData[0].url === `${CANONICAL_DOMAIN}/`, 'WebSite structured data uses the canonical homepage URL');
         }
@@ -117,7 +118,7 @@ for (const page of expectedPages) {
     }
 
     if (page === 'index.html') {
-      assert(/<meta\s+property=["']og:site_name["']\s+content=["']Lirune Reader["']/i.test(html), 'Homepage Open Graph site name is Lirune Reader');
+      assert(/<meta\s+property=["']og:site_name["']\s+content=["']Lirune Dev["']/i.test(html), 'Homepage Open Graph site name is Lirune Dev');
       assert(/<meta\s+property=["']og:type["']\s+content=["']website["']/i.test(html), 'Homepage Open Graph type is website');
       assert(/<meta\s+property=["']og:url["']\s+content=["']https:\/\/lirune-reader\.web\.app\/["']/i.test(html), 'Homepage Open Graph URL is canonical');
       assert(/50\+ formats/i.test(html), 'Homepage metadata includes the 50+ formats positioning');

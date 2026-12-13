@@ -347,5 +347,20 @@
     (window as any).__openLiruneLightbox = open;
   }
 
-  document.addEventListener('astro:page-load', initLightbox);
+  function cleanupLightbox() {
+    const lightbox = document.getElementById('screenshot-lightbox') as HTMLElement | null;
+    if (lightbox?.classList.contains('is-open')) {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+    lightboxAbort?.abort();
+    lightboxAbort = null;
+  }
+
+  if (!(window as any).__liruneLightboxBound) {
+    (window as any).__liruneLightboxBound = true;
+    document.addEventListener('astro:before-swap', cleanupLightbox);
+    document.addEventListener('astro:page-load', initLightbox);
+  }
 </script>

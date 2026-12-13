@@ -50,9 +50,9 @@
     "platform": "Windows & Android",
     "points": [
       "No account registration, no login, and no passwords",
-      "Books and metadata stay in sandboxed local IndexedDB or SQLite storage",
+      "Your books, bookmarks, and notes stay stored locally on your device",
       "Zero telemetry, tracking pixels, analytics, or remote logging",
-      "Export complete library backups to a single JSON archive anytime"
+      "Export complete library backups to a portable backup file anytime"
     ]
   },
   {
@@ -71,30 +71,30 @@
   },
   {
     "id": "mobile-engine",
-    "title": "Exclusive Scroll Engine v2 on Android",
-    "summary": "Experience fluid 60fps virtualized continuous scrolling on your phone or tablet, with zero internet permissions.",
+    "title": "Smooth scrolling & offline narration on Android",
+    "summary": "Experience fluid 60fps continuous scrolling on your phone or tablet, offline read-aloud audio, and zero internet permissions.",
     "screenshot": "/images/screenshots/android-reader-epub.png",
     "screenshotAlt": "Lirune Reader Android app running continuous scroll reader",
     "platform": "Android Exclusive",
     "points": [
-      "Scroll Engine v2 provides unified continuous reading across books",
-      "Network permission permanently stripped: android.permission.INTERNET removed",
-      "Android Storage Access Framework (SAF) folder browsing and Direct Open without forcing imports",
-      "Built-in offline text-to-speech audio narration with speed controls"
+      "Continuous 60fps reading flow across long books and documents",
+      "Network permission permanently removed from production Android builds",
+      "Browse local folders directly using Android's system folder picker",
+      "Built-in offline read-aloud voice narration with speed controls"
     ]
   },
   {
     "id": "pdf-signing-direct-open",
-    "title": "Offline PDF signing, Direct Open & queue control",
-    "summary": "Place visual drawn or PNG/JPEG signatures onto any PDF page locally, open files directly without importing, and stop or filter bulk import batches cleanly.",
+    "title": "Offline PDF signing & smart import queues",
+    "summary": "Place visual drawn or image signatures onto PDF pages locally, browse virtual ZIP archive folders, and pause or review bulk imports cleanly.",
     "screenshot": "/images/screenshots/win-reader-pdf.png",
     "screenshotAlt": "Lirune Reader PDF workspace supporting visual image signing and offline controls",
     "platform": "Windows & Android",
     "points": [
-      "Draw signatures or import PNG/JPEG images and save a separate signed PDF copy locally (visual image signature, non-PKI)",
-      "Direct Open lets you read files straight from disk or Android SAF without adding permanent library entries",
-      "Two-option Import Queue control: Stop & load only imported, Cancel entirely with rollback, plus Successfully Imported filtering",
-      "Interactive collapsible JSON page cards rendered through a strict sanitized bridge"
+      "Draw or import signature images, preview placement, and save a separate signed PDF locally",
+      "Browse ZIP archive folders right inside your library without unpacking the whole file",
+      "Pause bulk imports and keep completed books, or cancel and undo the batch cleanly",
+      "Readable interactive page cards for structured documents and data files"
     ]
   }
 ]

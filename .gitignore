@@ -20,6 +20,7 @@ Thumbs.db
 firebase-debug.log
 firebase-debug.*.log
 
-# Scratch
+# Scratch & private campaign reports
+/.local-private/
 scratch/
 visual-qa-screenshots/

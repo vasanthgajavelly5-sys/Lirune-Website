@@ -86,8 +86,10 @@ const categories = ['All', ...new Set(formats.map(f => f.category))];
               <p class="spec-val">{f.details}</p>
             </div>
             {f.limitations && (
-              <div class="spec-item spec-item--notice">
-                <span class="spec-label">Security & DRM Notice</span>
+              <div class:list={['spec-item', f.noticeCategory === 'security' ? 'spec-item--notice' : 'spec-item--rendering']}>
+                <span class="spec-label">
+                  {f.noticeCategory === 'security' ? 'Security & DRM' : 'Known Limitations / Rendering Notes'}
+                </span>
                 <p class="spec-val">{f.limitations}</p>
               </div>
             )}
@@ -345,6 +347,22 @@ const categories = ['All', ...new Set(formats.map(f => f.category))];
 
   .spec-item--notice .spec-val {
     color: var(--text-primary);
+    font-size: 0.84rem;
+  }
+
+  .spec-item--rendering {
+    padding: 8px 12px;
+    border-radius: var(--r-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .spec-item--rendering .spec-label {
+    color: var(--text-tertiary);
+  }
+
+  .spec-item--rendering .spec-val {
+    color: var(--text-secondary);
     font-size: 0.84rem;
   }
 

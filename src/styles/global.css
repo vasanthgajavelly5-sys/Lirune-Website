@@ -26,6 +26,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -285,6 +286,10 @@ tr:hover td {
   margin-right: auto;
 }
 
+.section-header--wide {
+  max-width: min(980px, 100%);
+}
+
 .section-header h2 {
   margin-bottom: var(--spacing-3);
 }
@@ -305,16 +310,33 @@ tr:hover td {
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  padding: 12px 22px;
+  min-height: 44px;
+  padding: 11px 20px;
   border-radius: var(--radius-md);
   font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
   transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
   white-space: nowrap;
+}
+
+.btn-lg {
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 0.96rem;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.btn svg {
+  flex-shrink: 0;
 }
 
 .btn-primary {

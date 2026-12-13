@@ -10,8 +10,8 @@ import formats from '../data/formats.json';
 ---
 
 <BaseLayout
-  title="Lirune Reader — A calm, private home for your library on Windows and Android"
-  description="Lirune Reader is a free, open-source, offline-first ebook and document reader for Windows and Android. Supports 50+ formats with zero telemetry and total privacy."
+  title="Lirune Dev — Lirune Reader for Windows & Android"
+  description="Lirune Dev builds calm, private offline software. Download Lirune Reader free for Windows and Android — 50+ formats, virtual archive folders, and local PDF signing with zero telemetry."
   canonicalPath="/"
 >
   <!-- Hero Section -->
@@ -47,7 +47,7 @@ import formats from '../data/formats.json';
             <h2 class="value-title">Tailored Reading UI</h2>
           </div>
           <p class="value-text">
-            Windows dual-page spreads, Android Scroll Engine v2 continuous flow, offline Text-to-Speech narration, and comprehensive typography tuning.
+            Two-page book spreads on Windows, smooth continuous scrolling on Android, offline read-aloud narration, and customizable typography.
           </p>
         </div>
 
@@ -104,13 +104,13 @@ import formats from '../data/formats.json';
             Experience literature on large desktop displays just like a real hardbound volume. Lirune automatically calculates aspect ratios for seamless dual-page book spreads or single-column continuous scroll.
           </p>
           <ul class="showcase-bullets" role="list">
-            <li>Auto-hiding navigation chrome and fullscreen reading mode (F11)</li>
-            <li>Instant full-text search with preview snippets and page jumps</li>
-            <li>Integrated PDF.js high-fidelity document viewer with thumbnail drawer</li>
-            <li>Customizable keyboard shortcuts for rapid page turning and navigation</li>
+            <li>Auto-hiding toolbar chrome and distraction-free fullscreen reading (F11)</li>
+            <li>Instant in-book search with preview snippets and chapter jumps</li>
+            <li>Crisp PDF viewing with zoom controls, thumbnails, and offline image signing</li>
+            <li>Keyboard shortcuts for page turns, bookmarks, and quick settings</li>
           </ul>
           <div class="showcase-actions">
-            <a href="/downloads" class="btn btn-primary">
+            <a href="/downloads" class="btn btn-primary btn-lg">
               <span>Windows download options</span>
             </a>
           </div>
@@ -133,19 +133,19 @@ import formats from '../data/formats.json';
           </div>
         </div>
         <div class="showcase-copy">
-          <span class="showcase-eyebrow android">Android 8.0+ Experience</span>
-          <h3 class="showcase-heading">Scroll Engine v2 and offline audio narration</h3>
+          <span class="showcase-eyebrow android">Android 7.0+ Experience</span>
+          <h3 class="showcase-heading">Smooth continuous scrolling and offline narration</h3>
           <p class="showcase-desc">
-            Engineered for one-handed mobile reading on the go. Scroll Engine v2 virtualizes document chapters to deliver unified 60fps continuous scrolling with zero stutter, even on multi-thousand-page volumes.
+            Designed for comfortable one-handed mobile reading on phones and tablets. Pages glide smoothly through long books without stuttering or draining your battery.
           </p>
           <ul class="showcase-bullets" role="list">
-            <li>Offline Text-to-Speech (TTS) voice narration with background playback</li>
-            <li>Storage Access Framework (SAF) integration for direct folder access</li>
-            <li>Quick bottom control bar for instant font size, margin, and brightness tuning</li>
-            <li>Zero internet permissions: battery-friendly and completely private</li>
+            <li>Offline read-aloud narration with lock-screen playback controls</li>
+            <li>Open folders directly through Android's built-in file picker</li>
+            <li>Quick bottom controls for font size, margins, and reading themes</li>
+            <li>Zero network permissions: battery-friendly and completely private</li>
           </ul>
           <div class="showcase-actions">
-            <a href="/downloads" class="btn btn-primary">
+            <a href="/downloads" class="btn btn-primary btn-lg">
               <span>Android release APK</span>
             </a>
           </div>
@@ -199,7 +199,7 @@ import formats from '../data/formats.json';
           Many modern reading apps have turned into digital storefronts that track reading speed, log page turns, and harvest personal libraries.
         </p>
         <p class="privacy-text">
-          Lirune was built on a different principle: <strong>digital reading should be quiet, local, and private</strong>. All metadata, bookmarks, annotations, and library records are stored exclusively in local SQLite or JSON files on your own filesystem. No remote accounts, no tracking beacons, and no data mining.
+          Lirune was built on a different principle: <strong>digital reading should be quiet, local, and private</strong>. All your books, bookmarks, annotations, and reading progress stay stored locally on your own device. No accounts, no tracking, and no cloud uploads.
         </p>
         <div class="privacy-actions">
           <a href="/privacy" class="btn btn-subtle">
@@ -252,7 +252,7 @@ import formats from '../data/formats.json';
 
   .value-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: clamp(24px, 4vw, 40px);
   }
 
@@ -485,7 +485,7 @@ import formats from '../data/formats.json';
 
   .format-badges-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
     gap: var(--sp-3);
   }
 

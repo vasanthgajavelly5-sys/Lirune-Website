@@ -14,8 +14,8 @@
   {
     "q": "Does it upload my documents?",
     "question": "Does it upload my documents?",
-    "a": "No. Lirune operates on a strict zero-telemetry, zero-cloud architecture. Your books, annotations, and metadata never leave your physical device. On Android, network permission (android.permission.INTERNET) is permanently stripped from the production application.",
-    "answer": "No. Lirune operates on a strict zero-telemetry, zero-cloud architecture. Your books, annotations, and metadata never leave your physical device. On Android, network permission (android.permission.INTERNET) is permanently stripped from the production application."
+    "a": "No. Lirune operates strictly offline with zero telemetry and zero cloud uploads. Your books, annotations, and reading history stay on your device, and Android release builds ship without internet permissions.",
+    "answer": "No. Lirune operates strictly offline with zero telemetry and zero cloud uploads. Your books, annotations, and reading history stay on your device, and Android release builds ship without internet permissions."
   },
   {
     "q": "What formats are supported?",
@@ -26,8 +26,8 @@
   {
     "q": "Where are my files stored?",
     "question": "Where are my files stored?",
-    "a": "Your documents remain in the directories where you keep them on your local drive. Lirune stores only library metadata, reading bookmarks, progress states, and custom notes in local SQLite and IndexedDB storage on your own device.",
-    "answer": "Your documents remain in the directories where you keep them on your local drive. Lirune stores only library metadata, reading bookmarks, progress states, and custom notes in local SQLite and IndexedDB storage on your own device."
+    "a": "Your documents remain in the folders you choose on your device, while Lirune stores library details, bookmarks, reading progress, and notes in local application storage on that same device.",
+    "answer": "Your documents remain in the folders you choose on your device, while Lirune stores library details, bookmarks, reading progress, and notes in local application storage on that same device."
   },
   {
     "q": "Can I use it offline?",
@@ -38,8 +38,8 @@
   {
     "q": "What's the difference between Windows and Android versions?",
     "question": "What's the difference between Windows and Android versions?",
-    "a": "Both versions share our hardened local parsing engines and privacy guarantees. The Windows version is optimized for desktop displays with dual-page book spreads, keyboard shortcuts, F11 fullscreen, and multi-window views. The Android version features our virtualized Scroll Engine v2 for 60fps continuous touch scrolling, lockscreen background Text-to-Speech audio narration, and Android Storage Access Framework (SAF) integration.",
-    "answer": "Both versions share our hardened local parsing engines and privacy guarantees. The Windows version is optimized for desktop displays with dual-page book spreads, keyboard shortcuts, F11 fullscreen, and multi-window views. The Android version features our virtualized Scroll Engine v2 for 60fps continuous touch scrolling, lockscreen background Text-to-Speech audio narration, and Android Storage Access Framework (SAF) integration."
+    "a": "Both editions share the same offline reading support and privacy guarantees. Windows is tailored for desktop displays with dual-page spreads, keyboard shortcuts, fullscreen mode, and rich document panels. Android provides smooth continuous scrolling, offline Text-to-Speech narration, and built-in folder browsing across phone and tablet layouts.",
+    "answer": "Both editions share the same offline reading support and privacy guarantees. Windows is tailored for desktop displays with dual-page spreads, keyboard shortcuts, fullscreen mode, and rich document panels. Android provides smooth continuous scrolling, offline Text-to-Speech narration, and built-in folder browsing across phone and tablet layouts."
   },
   {
     "q": "Is the source code available?",
@@ -56,8 +56,8 @@
   {
     "q": "What are the system requirements?",
     "question": "What are the system requirements?",
-    "a": "On Windows: Windows 10 (version 1809+) or Windows 11 on 64-bit x86/x64 architecture. On Android: Android 8.0 (Oreo / API level 26) or higher, supporting both phones and tablets.",
-    "answer": "On Windows: Windows 10 (version 1809+) or Windows 11 on 64-bit x86/x64 architecture. On Android: Android 8.0 (Oreo / API level 26) or higher, supporting both phones and tablets."
+    "a": "On Windows: Windows 10 (version 1809+) or Windows 11 on 64-bit x86/x64 architecture. On Android: Android 7.0 (Nougat) or higher, supporting both phones and tablets.",
+    "answer": "On Windows: Windows 10 (version 1809+) or Windows 11 on 64-bit x86/x64 architecture. On Android: Android 7.0 (Nougat) or higher, supporting both phones and tablets."
   },
   {
     "q": "Does Lirune support DRM-protected books?",
@@ -68,20 +68,20 @@
   {
     "q": "How can I back up my reading data?",
     "question": "How can I back up my reading data?",
-    "a": "In Lirune Settings under 'Storage & Maintenance', click 'Export Library Backup' to save all book metadata, collections, bookmarks, and notes into a single portable JSON file that can be restored on any device.",
-    "answer": "In Lirune Settings under 'Storage & Maintenance', click 'Export Library Backup' to save all book metadata, collections, bookmarks, and notes into a single portable JSON file that can be restored on any device."
+    "a": "In Lirune Settings under Backup & Export, export a full offline ZIP backup (books, collections, progress, annotations, and custom fonts) or metadata JSON anytime and restore it on another device.",
+    "answer": "In Lirune Settings under Backup & Export, export a full offline ZIP backup (books, collections, progress, annotations, and custom fonts) or metadata JSON anytime and restore it on another device."
   },
   {
     "q": "Can I open a book without importing it into my Library?",
     "question": "Can I open a book without importing it into my Library?",
-    "a": "Yes. Use Open / Open Directly on Windows or Android (or tap a file in Android Folders) to read directly from disk or storage access without permanently adding it to your Library database.",
-    "answer": "Yes. Use Open / Open Directly on Windows or Android (or tap a file in Android Folders) to read directly from disk or storage access without permanently adding it to your Library database."
+    "a": "Yes. Open files directly from Explorer on Windows, browse folders directly in the Android Folders tab, or open books inside ZIP/RAR/7z archive folders without adding permanent duplicate entries to your Library.",
+    "answer": "Yes. Open files directly from Explorer on Windows, browse folders directly in the Android Folders tab, or open books inside ZIP/RAR/7z archive folders without adding permanent duplicate entries to your Library."
   },
   {
     "q": "How does offline PDF signing work?",
     "question": "How does offline PDF signing work?",
-    "a": "Lirune lets you draw a signature or import a PNG/JPEG image, position and resize it on any page, and save a separate signed PDF copy locally without altering the original file. Signatures are visual image marks (non-PKI) and stay 100% offline.",
-    "answer": "Lirune lets you draw a signature or import a PNG/JPEG image, position and resize it on any page, and save a separate signed PDF copy locally without altering the original file. Signatures are visual image marks (non-PKI) and stay 100% offline."
+    "a": "Lirune lets you draw a signature or import a PNG/JPEG image, position and resize it on a live page preview, apply and review the result, and save a separate signed PDF copy locally without altering the original file. Signatures are visual image marks (not cryptographic certificates) and stay 100% offline.",
+    "answer": "Lirune lets you draw a signature or import a PNG/JPEG image, position and resize it on a live page preview, apply and review the result, and save a separate signed PDF copy locally without altering the original file. Signatures are visual image marks (not cryptographic certificates) and stay 100% offline."
   },
   {
     "q": "Where can I inspect full third-party legal notices and licenses?",

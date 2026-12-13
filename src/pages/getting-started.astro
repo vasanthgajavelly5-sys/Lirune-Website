@@ -95,12 +95,12 @@ import releases from '../data/releases.json';
               Lirune does not copy your original book files into an opaque proprietary vault or cloud bucket. Your files remain yours:
             </p>
             <ul class="guide-bullets" role="list">
-              <li><strong>Drag and drop</strong> any supported file (e.g. <code>.epub</code>, <code>.pdf</code>, <code>.cbz</code>, <code>.docx</code>) directly onto the Lirune window.</li>
-              <li>Click <strong>Add Book</strong> (or <strong>Import</strong>) to add items permanently to your library, with two-option Import Queue pause/rollback and <em>Successfully Imported</em> filtering.</li>
-              <li>Or use <strong>Open Directly</strong> to read a document straight from disk without creating a permanent library record.</li>
+              <li><strong>Drag and drop</strong> any supported file (e.g. <code>.epub</code>, <code>.pdf</code>, <code>.cbz</code>, <code>.docx</code>, <code>.zip</code>) directly onto the Lirune window.</li>
+              <li>Click <strong>Add Book</strong> and choose <strong>Files</strong> or <strong>Folder</strong> to add books and virtual archive folders cleanly.</li>
+              <li>Large imports support <strong>Stop &amp; load only imported</strong>, <strong>Cancel entirely</strong> with clean rollback, and <em>Successfully Imported</em> filtering.</li>
             </ul>
             <p>
-              Cover images, titles, chapter structure, and author metadata are extracted and stored locally in your SQLite library database.
+              Cover art, titles, chapters, and author metadata are extracted automatically and stored locally on your device.
             </p>
           </div>
         </section>
@@ -218,14 +218,14 @@ import releases from '../data/releases.json';
             </div>
           </div>
           <div class="step-content">
-            <h2>Grant Storage Access Framework (SAF) folder permission</h2>
+            <h2>Select a folder on Android</h2>
             <p>
-              Because Lirune requests zero invasive permissions, it uses Google's standard <strong>Storage Access Framework</strong>:
+              Lirune Reader does not ask for broad all-files access. Instead, it uses Android's built-in system folder picker:
             </p>
             <ul class="guide-bullets" role="list">
-              <li>Tap <strong>Select Folder</strong> when opening the library for the first time.</li>
+              <li>Tap <strong>Select Folder</strong> when opening your library for the first time.</li>
               <li>Choose your device's <code>Books</code>, <code>Documents</code>, or <code>Download</code> folder.</li>
-              <li>Tap <strong>Use this folder</strong> to let Lirune index files within that directory locally.</li>
+              <li>Tap <strong>Use this folder</strong> so Lirune Reader can index files inside that folder locally.</li>
             </ul>
           </div>
         </section>
@@ -241,13 +241,13 @@ import releases from '../data/releases.json';
             </div>
           </div>
           <div class="step-content">
-            <h2>Experience Scroll Engine v2</h2>
+            <h2>Smooth continuous scrolling</h2>
             <p>
-              Tap any book cover to start reading. Scroll Engine v2 delivers unified 60fps continuous touch scrolling:
+              Tap any book cover to start reading with responsive 60fps continuous touch scrolling:
             </p>
             <ul class="guide-bullets" role="list">
-              <li>Virtualizes chapter DOM nodes for smooth scrolling without stutter.</li>
-              <li>Consumes minimal CPU and battery, keeping your phone cool even on 2,000+ page documents.</li>
+              <li>Smooth scrolling without stutter on long books and documents.</li>
+              <li>Low battery and memory impact even on 2,000+ page volumes.</li>
               <li>Tap the center of the screen to reveal the quick bottom formatting toolbar.</li>
             </ul>
           </div>
@@ -549,13 +549,24 @@ import releases from '../data/releases.json';
     const panelAndroid = document.getElementById('panel-android');
 
     function switchTab(target: 'windows' | 'android') {
+      const revealPanel = (panel: HTMLElement | null) => {
+        if (!panel) return;
+        panel.querySelectorAll('[data-reveal]').forEach(el => {
+          el.classList.add('is-visible');
+          el.setAttribute('data-reveal', 'active');
+        });
+      };
+
       if (target === 'windows') {
         tabWindows?.classList.add('active');
         tabWindows?.setAttribute('aria-selected', 'true');
         tabAndroid?.classList.remove('active');
         tabAndroid?.setAttribute('aria-selected', 'false');
 
-        if (panelWindows) panelWindows.hidden = false;
+        if (panelWindows) {
+          panelWindows.hidden = false;
+          revealPanel(panelWindows);
+        }
         if (panelAndroid) panelAndroid.hidden = true;
       } else {
         tabAndroid?.classList.add('active');
@@ -563,7 +574,10 @@ import releases from '../data/releases.json';
         tabWindows?.classList.remove('active');
         tabWindows?.setAttribute('aria-selected', 'false');
 
-        if (panelAndroid) panelAndroid.hidden = false;
+        if (panelAndroid) {
+          panelAndroid.hidden = false;
+          revealPanel(panelAndroid);
+        }
         if (panelWindows) panelWindows.hidden = true;
       }
     }

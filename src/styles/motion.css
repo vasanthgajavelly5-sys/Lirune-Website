@@ -37,31 +37,27 @@
 }
 
 /* =============================================================
-   1. SCROLL-TRIGGERED REVEAL ANIMATIONS
+   1. SCROLL-TRIGGERED REVEAL ANIMATIONS (PROGRESSIVELY ENHANCED)
    ============================================================= */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity var(--duration-reveal) var(--easing-enter),
-              transform var(--duration-reveal) var(--easing-enter);
-  will-change: opacity, transform;
-}
-
-.reveal.is-visible {
+/* Elements stay visible by default; motion only hides pre-fold items when JS arms `.motion-enabled` */
+.reveal,
+[data-reveal],
+.stagger-children > *,
+[data-stagger] > * {
   opacity: 1;
   transform: none;
 }
 
-/* Compatibility with data-reveal attribute */
-[data-reveal] {
+html.motion-enabled .reveal:not(.is-visible),
+html.motion-enabled [data-reveal]:not(.is-visible):not([data-reveal="active"]) {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition: opacity var(--duration-reveal) var(--easing-enter),
               transform var(--duration-reveal) var(--easing-enter);
-  will-change: opacity, transform;
 }
 
+.reveal.is-visible,
 [data-reveal="active"],
 [data-reveal].is-visible {
   opacity: 1;
@@ -72,13 +68,13 @@
    2. STAGGERED CHILDREN
    ============================================================= */
 
-.stagger-children > * {
+html.motion-enabled .stagger-children:not(.is-visible) > *:not(.is-visible),
+html.motion-enabled [data-stagger]:not([data-stagger="active"]):not(.is-visible) > *:not(.is-visible) {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition: opacity var(--duration-reveal) var(--easing-enter),
               transform var(--duration-reveal) var(--easing-enter);
   transition-delay: calc(var(--stagger-i, 0) * 50ms);
-  will-change: opacity, transform;
 }
 
 .stagger-children.is-visible > *,
@@ -89,12 +85,7 @@
 
 /* Compatibility with data-stagger */
 [data-stagger] > * {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity var(--duration-reveal) var(--easing-enter),
-              transform var(--duration-reveal) var(--easing-enter);
   transition-delay: calc(var(--stagger-i, 0) * 50ms);
-  will-change: opacity, transform;
 }
 
 [data-stagger="active"] > *,

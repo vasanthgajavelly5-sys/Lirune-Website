@@ -34,7 +34,7 @@ const isMoreActive = moreLinks.some(l => cleanPath === l.href);
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="site-container header-inner">
     <!-- Brand Identity -->
-    <a href="/" class="brand-link" aria-label="Lirune Reader Homepage" aria-current={cleanPath === '/' ? 'page' : undefined}>
+    <a href="/" class="brand-link" aria-label="Lirune Dev Home" aria-current={cleanPath === '/' ? 'page' : undefined}>
       <div class="brand-icon-wrapper">
         <img
           src="/images/branding/lirune-icon.png"
@@ -45,8 +45,8 @@ const isMoreActive = moreLinks.some(l => cleanPath === l.href);
         />
       </div>
       <div class="brand-text">
-        <span class="brand-name">Lirune</span>
-        <span class="brand-sub">Reader</span>
+        <span class="brand-name">Lirune Dev</span>
+        <span class="brand-sub">Offline Software</span>
       </div>
     </a>
 
@@ -201,16 +201,17 @@ const isMoreActive = moreLinks.some(l => cleanPath === l.href);
       </button>
     </div>
   </div>
+</header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-nav-drawer" hidden>
-    <div class="mobile-drawer-scrim" id="mobile-drawer-scrim" aria-hidden="true"></div>
-    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Navigation Menu">
-      <div class="mobile-drawer-header">
-        <div class="brand-link">
-          <img src="/images/branding/lirune-icon.png" alt="" width="28" height="28" class="brand-icon" />
-          <span class="brand-name">Lirune</span>
-        </div>
+<!-- Mobile Navigation Drawer kept outside .site-header backdrop-filter stacking context -->
+<div class="mobile-drawer" id="mobile-nav-drawer" hidden>
+  <div class="mobile-drawer-scrim" id="mobile-drawer-scrim" aria-hidden="true"></div>
+  <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="mobile-drawer-header">
+      <div class="brand-link">
+        <img src="/images/branding/lirune-icon.png" alt="" width="28" height="28" class="brand-icon" />
+        <span class="brand-name">Lirune Dev</span>
+      </div>
         <button
           type="button"
           class="mobile-drawer-close"
@@ -299,13 +300,12 @@ const isMoreActive = moreLinks.some(l => cleanPath === l.href);
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span>Download Lirune</span>
+            <span>Download Reader</span>
           </a>
         </div>
       </div>
     </div>
   </div>
-</header>
 
 <style>
   .site-header {
@@ -621,12 +621,13 @@ const isMoreActive = moreLinks.some(l => cleanPath === l.href);
     }
   }
 
-  @media (max-width: 440px) {
-    .mobile-header-support-btn span {
-      display: none;
+  @media (max-width: 480px) {
+    .header-inner {
+      gap: 8px;
     }
-    .mobile-header-support-btn {
-      padding: 6px 9px;
+    .mobile-header-support-btn,
+    .header-actions .theme-switch {
+      display: none;
     }
   }
 
@@ -1002,5 +1003,18 @@ const isMoreActive = moreLinks.some(l => cleanPath === l.href);
     }, { signal });
   }
 
-  document.addEventListener('astro:page-load', setupHeader);
+  if (!(window as any).__liruneHeaderBound) {
+    (window as any).__liruneHeaderBound = true;
+    document.addEventListener('astro:before-swap', () => {
+      const drawer = document.getElementById('mobile-nav-drawer') as HTMLElement | null;
+      if (drawer) drawer.hidden = true;
+      document.body.style.overflow = '';
+      headerAbort?.abort();
+      headerAbort = null;
+    });
+    window.addEventListener('pagehide', () => {
+      document.body.style.overflow = '';
+    });
+    document.addEventListener('astro:page-load', setupHeader);
+  }
 </script>

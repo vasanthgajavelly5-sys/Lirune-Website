@@ -19,8 +19,8 @@ interface Props {
 }
 
 const {
-  title = "Lirune Reader — A calm, private home for your library",
-  description = "Official website of Lirune Reader: the free, open-source, offline ebook and document reader for Windows and Android. 50+ formats supported with zero telemetry.",
+  title = "Lirune Dev — Lirune Reader for Windows & Android",
+  description = "Lirune Dev builds calm, offline-first software. Download Lirune Reader free for Windows and Android: 50+ formats, virtual archive folders, and local PDF signing with zero telemetry.",
   canonicalPath = Astro.url.pathname,
   image = "/images/branding/og-preview.png",
   type = "website",
@@ -33,6 +33,7 @@ const isHomePage = cleanPath === '/';
 const siteHostname = new URL(config.siteUrl).hostname;
 const canonicalUrl = new URL(cleanPath, config.siteUrl).href;
 const fullImageUrl = new URL(image, config.siteUrl).href;
+const studioName = config.studioName || "Lirune Dev";
 
 // JSON-LD Structured Data (WebSite is homepage-only per Google Site Name guidelines)
 const jsonLd = {
@@ -42,8 +43,8 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${config.siteUrl}/#website`,
       "url": `${config.siteUrl}/`,
-      "name": config.name,
-      "alternateName": [config.shortName, siteHostname],
+      "name": studioName,
+      "alternateName": [config.shortName, config.name, siteHostname],
       "description": config.description,
       "inLanguage": "en-US",
       "publisher": {
@@ -53,8 +54,8 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${config.siteUrl}/#organization`,
-      "name": config.name,
-      "alternateName": config.shortName,
+      "name": studioName,
+      "alternateName": [config.shortName, config.name],
       "url": config.siteUrl,
       "logo": `${config.siteUrl}/images/branding/lirune-icon.png`,
       "sameAs": [
@@ -169,7 +170,7 @@ const jsonLd = {
     <meta property="og:image" content={fullImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="Lirune Reader" />
+    <meta property="og:site_name" content={studioName} />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -189,9 +190,10 @@ const jsonLd = {
     <SiteFooter />
     <ScreenshotLightbox />
 
-    <!-- Motion & Interaction Runtime (Scroll Reveals & Stagger) -->
+    <!-- Motion & Interaction Runtime (Scroll Reveals & Stagger with Fail-Safe) -->
     <script>
       let observer: IntersectionObserver | null = null;
+      let revealFailsafeTimer: number | null = null;
 
       function revealElement(el: Element) {
         el.classList.add('is-visible');
@@ -207,16 +209,23 @@ const jsonLd = {
           observer.disconnect();
           observer = null;
         }
+        if (revealFailsafeTimer !== null) {
+          window.clearTimeout(revealFailsafeTimer);
+          revealFailsafeTimer = null;
+        }
         document.body.style.overflow = '';
 
         const revealElements = document.querySelectorAll('.reveal, [data-reveal]');
         const staggerContainers = document.querySelectorAll('.stagger-children, [data-stagger]');
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+          document.documentElement.classList.remove('motion-enabled');
           revealElements.forEach(revealElement);
           staggerContainers.forEach(revealElement);
           return;
         }
+
+        document.documentElement.classList.add('motion-enabled');
 
         staggerContainers.forEach(container => {
           Array.from(container.children).forEach((child, idx) => {
@@ -233,10 +242,10 @@ const jsonLd = {
           });
         }, {
           threshold: 0.01,
-          rootMargin: '0px 0px 40px 0px'
+          rootMargin: '0px 0px 80px 0px'
         });
 
-        const viewportBottom = window.innerHeight + 40;
+        const viewportBottom = window.innerHeight + 80;
         const targets = new Set([...revealElements, ...staggerContainers]);
         targets.forEach(el => {
           const rect = el.getBoundingClientRect();
@@ -246,16 +255,29 @@ const jsonLd = {
             observer?.observe(el);
           }
         });
+
+        // Guarantee sections never remain stuck invisible on dynamic height or fast scrolls
+        revealFailsafeTimer = window.setTimeout(() => {
+          targets.forEach(revealElement);
+        }, 900);
       }
 
-      document.addEventListener('astro:page-load', initMotionSystem);
-      document.addEventListener('astro:before-swap', () => {
-        if (observer) {
-          observer.disconnect();
-          observer = null;
-        }
-        document.body.style.overflow = '';
-      });
+      if (!(window as any).__liruneMotionBound) {
+        (window as any).__liruneMotionBound = true;
+        document.addEventListener('astro:page-load', initMotionSystem);
+        document.addEventListener('astro:before-swap', () => {
+          if (observer) {
+            observer.disconnect();
+            observer = null;
+          }
+          if (revealFailsafeTimer !== null) {
+            window.clearTimeout(revealFailsafeTimer);
+            revealFailsafeTimer = null;
+          }
+          document.body.style.overflow = '';
+        });
+      }
+      initMotionSystem();
     </script>
   </body>
 </html>

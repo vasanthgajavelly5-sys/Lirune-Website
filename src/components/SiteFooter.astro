@@ -8,21 +8,21 @@ import releases from '../data/releases.json';
     <div class="footer-top">
       <!-- Brand & Mission Column -->
       <div class="footer-brand">
-        <div class="brand-link">
+        <a href={config.siteUrl} class="brand-link" aria-label="Lirune Dev Official Website">
           <div class="brand-icon-wrapper">
-            <img src="/images/branding/lirune-icon.png" alt="" width="28" height="28" class="brand-icon" />
+            <img src="/images/branding/lirune-icon.png" alt="Lirune Dev logo" width="28" height="28" class="brand-icon" />
           </div>
-          <span class="brand-name">Lirune Reader</span>
-        </div>
+          <span class="brand-name">Lirune Dev</span>
+        </a>
         <p class="footer-tagline">
-          Made with privacy in mind. A calm, private home for your library on Windows and Android. Free, open-source, and offline-first with zero tracking.
+          Independent software studio behind Lirune Reader for Windows and Android. Calm, local-first tools with zero tracking.
         </p>
         <div class="footer-version-pills">
           <span class="version-pill">
-            <span class="pill-dot windows"></span> Windows v{releases.windows.version}
+            <span class="pill-dot windows"></span> Lirune Reader Windows v{releases.windows.version}
           </span>
           <span class="version-pill">
-            <span class="pill-dot android"></span> Android v{releases.android.version}
+            <span class="pill-dot android"></span> Lirune Reader Android v{releases.android.version}
           </span>
         </div>
       </div>
@@ -240,24 +240,31 @@ import releases from '../data/releases.json';
   /* Privacy Statement Summary Box */
   .footer-privacy-summary {
     display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-3);
-    padding: var(--spacing-4) var(--spacing-5);
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: 16px 20px;
     background-color: var(--bg-subtle);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
   }
 
   .privacy-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background-color: rgba(52, 211, 153, 0.12);
     color: var(--color-success);
     flex-shrink: 0;
-    margin-top: 2px;
   }
 
   .privacy-summary-text {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     color: var(--color-secondary);
     line-height: 1.55;
+    max-width: none;
   }
 
   .privacy-summary-text strong {
@@ -314,7 +321,9 @@ import releases from '../data/releases.json';
   .badge-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    min-height: 40px;
     padding: 8px 14px;
     border-radius: var(--radius-md);
     background-color: var(--bg-elevated);
