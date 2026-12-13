@@ -58,9 +58,14 @@ const categories = ['All', ...new Set(formats.map(f => f.category))];
           data-search-terms={`${f.id} ${f.name} ${f.extensions.join(' ')} ${f.category} ${f.engine}`.toLowerCase()}
         >
           <div class="format-card-top">
-            <div class="format-ext-badge">
-              {f.extensions[0].replace('.', '').toUpperCase()}
-            </div>
+            {(() => {
+              const badge = f.extensions[0].split('.').filter(Boolean)[0].toUpperCase();
+              return (
+                <div class:list={['format-ext-badge', badge.length >= 5 && 'format-ext-badge--compact']}>
+                  {badge}
+                </div>
+              );
+            })()}
             <div class="format-meta">
               <div class="format-title-row">
                 <h3 class="format-name">{f.name}</h3>
@@ -85,14 +90,6 @@ const categories = ['All', ...new Set(formats.map(f => f.category))];
               <span class="spec-label">Capabilities</span>
               <p class="spec-val">{f.details}</p>
             </div>
-            {f.limitations && (
-              <div class:list={['spec-item', f.noticeCategory === 'security' ? 'spec-item--notice' : 'spec-item--rendering']}>
-                <span class="spec-label">
-                  {f.noticeCategory === 'security' ? 'Security & DRM' : 'Known Limitations / Rendering Notes'}
-                </span>
-                <p class="spec-val">{f.limitations}</p>
-              </div>
-            )}
           </div>
         </article>
       ))}
@@ -233,6 +230,12 @@ const categories = ['All', ...new Set(formats.map(f => f.category))];
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .format-ext-badge--compact {
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
   }
 
   .format-meta {
@@ -332,38 +335,6 @@ const categories = ['All', ...new Set(formats.map(f => f.category))];
     font-size: 0.88rem;
     color: var(--text-secondary);
     line-height: 1.5;
-  }
-
-  .spec-item--notice {
-    padding: 8px 12px;
-    border-radius: var(--r-sm);
-    background-color: rgba(251, 191, 36, 0.08);
-    border: 1px solid rgba(251, 191, 36, 0.20);
-  }
-
-  .spec-item--notice .spec-label {
-    color: var(--status-warning);
-  }
-
-  .spec-item--notice .spec-val {
-    color: var(--text-primary);
-    font-size: 0.84rem;
-  }
-
-  .spec-item--rendering {
-    padding: 8px 12px;
-    border-radius: var(--r-sm);
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .spec-item--rendering .spec-label {
-    color: var(--text-tertiary);
-  }
-
-  .spec-item--rendering .spec-val {
-    color: var(--text-secondary);
-    font-size: 0.84rem;
   }
 
   /* Empty State */
