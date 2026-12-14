@@ -149,7 +149,8 @@ for (const page of expectedPages) {
 }
 
 for (const imgUrl of imageMatches) {
-  const localImgPath = path.join(DIST, imgUrl.replace(/^\//, ''));
+  const cleanImgUrl = imgUrl.split(/[?#]/)[0];
+  const localImgPath = path.join(DIST, cleanImgUrl.replace(/^\//, ''));
   assert(fs.existsSync(localImgPath), `Image file exists on disk: ${imgUrl}`);
 }
 
