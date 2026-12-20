@@ -1,12 +1,7 @@
 name: Synchronize Lirune Releases & Deploy
 
 on:
-  repository_dispatch:
-    types: [lirune-release-published]
   workflow_dispatch:
-  schedule:
-    # Hourly reconciliation fallback in case a dispatch event was missed
-    - cron: '0 * * * *'
 
 concurrency:
   group: sync-lirune-releases
