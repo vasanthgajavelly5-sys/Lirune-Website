@@ -308,6 +308,31 @@ f347c0658964e06467cba09d95d5dc7f66631f48b5615f7ac358e041d2a686c0 *Lirune-Reader-
     assert.strictEqual(cleanVersion('5.0.0'), '5.0.0');
   });
 
+  // Scenario I: 6.2.2 / 5.2.2 draft vs published simulation with release notes extraction
+  await runAsyncTest('Scenario I: Draft 6.2.2/5.2.2 releases are ignored; published releases sync version and highlights', async () => {
+    const winBody = '## Highlights\n- Fixed **Windows library** grouping\n## Checksums\n- `Lirune.Reader-6.2.2-Setup.exe`: `' + 'a'.repeat(64) + '`';
+    const androidBody = '## Highlights\n- Enabled in-book **DictionaryModal** word selection\n## Checksums\n- `Lirune-Reader-v5.2.2-release.apk`: `' + 'b'.repeat(64) + '`';
+
+    const draftsOnly = [
+      { tag_name: 'v6.2.2', draft: true, prerelease: false, body: winBody, assets: [{ name: 'Lirune.Reader-6.2.2-Setup.exe', size: 132000000, browser_download_url: 'https://example.com/6.2.2.exe' }] },
+      { tag_name: 'android-v5.2.2', draft: true, prerelease: false, body: androidBody, assets: [{ name: 'Lirune-Reader-v5.2.2-release.apk', size: 71115003, browser_download_url: 'https://example.com/5.2.2.apk' }] }
+    ];
+    const draftRes = await syncReleases(draftsOnly, BASE_MANIFEST, { skipNetworkChecksums: true });
+    assert.strictEqual(draftRes.changed, false);
+    assert.strictEqual(draftRes.data.windows.version, '5.6.2');
+
+    const published = [
+      { ...draftsOnly[0], draft: false, name: 'Lirune Reader 6.2.2', published_at: '2026-12-27T10:00:00Z', html_url: 'https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.2.2' },
+      { ...draftsOnly[1], draft: false, name: 'Lirune Reader Android 5.2.2', published_at: '2026-12-27T10:00:00Z', html_url: 'https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.2.2' }
+    ];
+    const pubRes = await syncReleases(published, BASE_MANIFEST, { skipNetworkChecksums: true });
+    assert.strictEqual(pubRes.changed, true);
+    assert.strictEqual(pubRes.data.windows.version, '6.2.2');
+    assert.deepStrictEqual(pubRes.data.windows.highlights, ['Fixed Windows library grouping']);
+    assert.strictEqual(pubRes.data.android.version, '5.2.2');
+    assert.deepStrictEqual(pubRes.data.android.highlights, ['Enabled in-book DictionaryModal word selection']);
+  });
+
   console.log(`\n========================================`);
   console.log(`RELEASE SYNC TESTS: ${testsPassed} PASSED, ${testsFailed} FAILED`);
   console.log(`========================================\n`);

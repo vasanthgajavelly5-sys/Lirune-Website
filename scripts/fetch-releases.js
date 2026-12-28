@@ -16,40 +16,40 @@ const OUT_FILE = path.resolve(__dirname, '../src/data/releases.json');
 const VERIFIED_FALLBACK = {
   lastUpdated: new Date().toISOString(),
   windows: {
-    version: "6.1.0",
-    tag: "v6.1.0",
-    name: "Lirune Reader 6.1.0 — Electron 45 Upgrade & Audited Release",
-    releaseDate: "2026-11-29",
-    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.1.0",
-    installerUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.1.0/Lirune.Reader-6.1.0-Setup.exe",
-    installerFilename: "Lirune.Reader-6.1.0-Setup.exe",
-    appxUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.1.0/Lirune.Reader-6.1.0-Setup.appx",
-    appxFilename: "Lirune.Reader-6.1.0-Setup.appx",
-    sha256: "4283643cbcb5647de91cb54b8c479640a3fd6f7c1956a7611be80aa8c3a8dd7e",
-    appxSha256: "0f3bd9bcaf7d467522aa212ad8ea701c0a2ca959445c7685dd46365ffc80753d",
+    version: "6.2.2",
+    tag: "v6.2.2",
+    name: "Lirune Reader 6.2.2 — Windows Release",
+    releaseDate: "2026-12-28",
+    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.2.2",
+    installerUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.2.2/Lirune.Reader-6.2.2-Setup.exe",
+    installerFilename: "Lirune.Reader-6.2.2-Setup.exe",
+    appxUrl: "",
+    appxFilename: "",
+    sha256: "a10b155a23a192b89a82d67f0292e326100f16dff48e12a4f76e5160b00049af",
+    appxSha256: "",
     requirements: "Windows 10 / 11 (64-bit)",
     storeId: "9PDNFZ146HDX",
     storeUrl: "https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US",
     highlights: [
-      "Electron 45.5.0 runtime with verified 9/9 E2E and 111 unit/integration tests",
-      "Verified live cover loading across EPUB, CBZ, FB2, PDF, and Continue Reading",
-      "Strict DOMPurify HTML sanitization and offline multi-format reader engine"
+      "Inline collections filter beside All, accessible collection checklists, and idle-hidden scroll-border shading",
+      "Centered standalone image viewer, pinned library controls, and spacing before question greetings",
+      "Minimized/warm-launch external open serialization and zero open Dependabot, CodeQL, or secret alerts"
     ]
   },
   android: {
-    version: "5.1.0",
-    tag: "android-v5.1.0",
-    name: "Lirune Reader v5.1.0 — Expo SDK 58 & Verified Cover Loading Release",
-    releaseDate: "2026-11-29",
-    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.1.0",
-    apkUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.1.0/Lirune-Reader-v5.1.0-release.apk",
-    apkFilename: "Lirune-Reader-v5.1.0-release.apk",
-    sha256: "d4e8de6ec4c93261406e35ab70d8532c31ce90dbf93ca3a51005a839dbb1eb00",
+    version: "5.2.2",
+    tag: "android-v5.2.2",
+    name: "Lirune Reader Android 5.2.2 — Release",
+    releaseDate: "2026-12-28",
+    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.2.2",
+    apkUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.2.2/Lirune-Reader-v5.2.2-release.apk",
+    apkFilename: "Lirune-Reader-v5.2.2-release.apk",
+    sha256: "02a33508b0ed6f91fd065224e04cdb7ae1f44b29086742169adf7e6aa9084f49",
     requirements: "Android 7.0 (Nougat) or higher",
     highlights: [
-      "Expo SDK 58 & React Native 0.88.1 upgrade with verified cover thumbnail loading",
-      "Zero internet permissions: android.permission.INTERNET permanently stripped from release builds",
-      "423/423 tests and 12-step Android emulator install/uninstall lifecycle verified"
+      "Minimized warm-launch external document switching fix and dedicated Collections view with rename",
+      "Responsive reader controls overflow menu, unobstructed selection/Define bar, and >= 48dp touch targets",
+      "Signed V2 offline release APK with zero INTERNET permission and zero open security alerts"
     ]
   }
 };

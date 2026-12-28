@@ -178,6 +178,31 @@ export async function syncReleases(releasesList, existingData = null, options = 
     }
   }
 
+  const extractHighlights = (body, fallbackHighlights) => {
+    if (!body || typeof body !== 'string') return fallbackHighlights;
+    const items = [];
+    let inSkipSection = false;
+    for (const rawLine of body.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (/^#{1,6}\s+/.test(line)) {
+        inSkipSection = /(checksum|sha-?256|verif|artifact|asset|download|install|sbom|source)/i.test(line);
+        continue;
+      }
+      if (inSkipSection) continue;
+      const match = /^[-*•]\s+(.+)$/.exec(line);
+      if (!match) continue;
+      const cleaned = match[1]
+        .replace(/[\x00-\x1f\x7f]+/g, '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .trim();
+      if (!cleaned || /[a-f0-9]{64}/i.test(cleaned)) continue;
+      items.push(cleaned);
+      if (items.length >= 6) break;
+    }
+    return items.length > 0 ? items : fallbackHighlights;
+  };
+
   const updated = JSON.parse(JSON.stringify(current));
   let changed = false;
 
@@ -186,7 +211,17 @@ export async function syncReleases(releasesList, existingData = null, options = 
     const winVer = cleanVersion(latestWinRelease.tag_name);
     const winSha = winChecksums[winExeAsset.name] || (winVer === current.windows?.version ? current.windows.sha256 : '');
     const winAppxSha = winAppxAsset ? (winChecksums[winAppxAsset.name] || (winVer === current.windows?.version ? current.windows.appxSha256 : '')) : '';
+    const defaultWinHighlights = current.windows?.highlights || [
+      "Strict DOMPurify HTML sanitization for FB2, HTML, and Markdown formats",
+      "Unified rounded glass dropdowns across all settings tabs",
+      "Fullscreen reading immersion with auto-hiding navigation bars",
+      "Path traversal (Zip-Slip) guards and 512 MB file bounds check",
+      "Offline multi-format reader engine without telemetry"
+    ];
 
+    const winHighlights = winVer !== current.windows?.version || !current.windows?.highlights?.length
+      ? extractHighlights(latestWinRelease.body, defaultWinHighlights)
+      : current.windows.highlights;
     const newWin = {
       version: winVer,
       tag: latestWinRelease.tag_name,
@@ -203,13 +238,7 @@ export async function syncReleases(releasesList, existingData = null, options = 
       requirements: current.windows?.requirements || 'Windows 10 / 11 (64-bit)',
       storeId: current.windows?.storeId || '9PDNFZ146HDX',
       storeUrl: current.windows?.storeUrl || 'https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US',
-      highlights: current.windows?.highlights || [
-        "Strict DOMPurify HTML sanitization for FB2, HTML, and Markdown formats",
-        "Unified rounded glass dropdowns across all settings tabs",
-        "Fullscreen reading immersion with auto-hiding navigation bars",
-        "Path traversal (Zip-Slip) guards and 512 MB file bounds check",
-        "Offline multi-format reader engine without telemetry"
-      ]
+      highlights: winHighlights
     };
 
     const winChanged = !current.windows ||
@@ -219,7 +248,8 @@ export async function syncReleases(releasesList, existingData = null, options = 
       newWin.installerUrl !== current.windows.installerUrl ||
       (current.windows.fileSize && newWin.fileSize !== current.windows.fileSize) ||
       (current.windows.appxUrl || '') !== newWin.appxUrl ||
-      newWin.sha256 !== current.windows.sha256;
+      newWin.sha256 !== current.windows.sha256 ||
+      (winHighlights !== defaultWinHighlights && JSON.stringify(winHighlights) !== JSON.stringify(current.windows.highlights || []));
 
     if (winChanged) {
       updated.windows = newWin;
@@ -233,7 +263,17 @@ export async function syncReleases(releasesList, existingData = null, options = 
   if (latestAndroidRelease && androidApkAsset) {
     const androidVer = cleanVersion(latestAndroidRelease.tag_name);
     const androidSha = androidChecksums[androidApkAsset.name] || (androidVer === current.android?.version ? current.android.sha256 : '');
+    const defaultAndroidHighlights = current.android?.highlights || [
+      "Scroll Engine v2 is now exclusive, delivering unified 60fps virtualized continuous scrolling",
+      "Zero internet permissions: android.permission.INTERNET permanently stripped from production release builds",
+      "Android Storage Access Framework (SAF) folder browsing and local SQLite storage",
+      "Offline Text-to-Speech (TTS) audio narration",
+      "Complete typography customization (line height, margins, letter spacing, font families)"
+    ];
 
+    const androidHighlights = androidVer !== current.android?.version || !current.android?.highlights?.length
+      ? extractHighlights(latestAndroidRelease.body, defaultAndroidHighlights)
+      : current.android.highlights;
     const newAndroid = {
       version: androidVer,
       tag: latestAndroidRelease.tag_name,
@@ -244,14 +284,8 @@ export async function syncReleases(releasesList, existingData = null, options = 
       apkUrl: androidApkAsset.browser_download_url,
       apkFilename: androidApkAsset.name,
       sha256: androidSha || current.android?.sha256 || '',
-      requirements: current.android?.requirements || 'Android 8.0 (Oreo) or higher',
-      highlights: current.android?.highlights || [
-        "Scroll Engine v2 is now exclusive, delivering unified 60fps virtualized continuous scrolling",
-        "Zero internet permissions: android.permission.INTERNET permanently stripped from production release builds",
-        "Android Storage Access Framework (SAF) folder browsing and local SQLite storage",
-        "Offline Text-to-Speech (TTS) audio narration",
-        "Complete typography customization (line height, margins, letter spacing, font families)"
-      ]
+      requirements: current.android?.requirements || 'Android 7.0 (Nougat) or higher',
+      highlights: androidHighlights
     };
 
     const androidChanged = !current.android ||
@@ -260,7 +294,8 @@ export async function syncReleases(releasesList, existingData = null, options = 
       newAndroid.apkFilename !== current.android.apkFilename ||
       newAndroid.apkUrl !== current.android.apkUrl ||
       (current.android.fileSize && newAndroid.fileSize !== current.android.fileSize) ||
-      newAndroid.sha256 !== current.android.sha256;
+      newAndroid.sha256 !== current.android.sha256 ||
+      (androidHighlights !== defaultAndroidHighlights && JSON.stringify(androidHighlights) !== JSON.stringify(current.android.highlights || []));
 
     if (androidChanged) {
       updated.android = newAndroid;

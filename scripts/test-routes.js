@@ -241,6 +241,23 @@ for (const link of internalLinks) {
   );
 }
 
+// 6. Check synchronized release manifest and rendered download destinations
+console.log('\n6. Checking synchronized release versions, download destinations, and distributions:');
+const releasesManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/releases.json'), 'utf-8'));
+const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+const downloadsHtml = fs.readFileSync(path.join(DIST, 'downloads/index.html'), 'utf-8');
+const changelogHtml = fs.readFileSync(path.join(DIST, 'changelog/index.html'), 'utf-8');
+
+assert(releasesManifest.windows.version === '6.2.2', `Windows release manifest version is 6.2.2 (got ${releasesManifest.windows.version})`);
+assert(releasesManifest.android.version === '5.2.2', `Android release manifest version is 5.2.2 (got ${releasesManifest.android.version})`);
+assert(downloadsHtml.includes(releasesManifest.windows.installerUrl), 'Downloads page links directly to published Windows 6.2.2 installer');
+assert(downloadsHtml.includes(releasesManifest.windows.storeUrl), 'Downloads page links to verified Microsoft Store URL');
+assert(downloadsHtml.includes(releasesManifest.android.apkUrl), 'Downloads page links directly to published Android 5.2.2 APK');
+assert(downloadsHtml.includes('not published on Google Play'), 'Downloads page clearly notes Android is GitHub APK only (not Google Play)');
+assert(homeHtml.includes(`Windows ${releasesManifest.windows.version}`) && homeHtml.includes(`Android ${releasesManifest.android.version}`), 'Homepage displays both current release versions');
+assert(changelogHtml.includes(releasesManifest.windows.releaseUrl) && changelogHtml.includes(releasesManifest.android.releaseUrl), 'Changelog links to published v6.2.2 and android-v5.2.2 GitHub releases');
+assert(!downloadsHtml.includes('6.2.1') && !downloadsHtml.includes('5.2.0'), 'Downloads page has no stale 6.2.1 or 5.2.0 references');
+
 console.log(`\n========================================`);
 console.log(`TOTAL CHECKS: ${totalChecks}`);
 console.log(`PASSED: ${passedChecks}`);

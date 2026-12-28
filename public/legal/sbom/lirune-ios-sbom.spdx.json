@@ -7192,6 +7192,24 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-mobile-npm-expo-localization-58.0.5",
+      "name": "expo-localization",
+      "versionInfo": "58.0.5",
+      "downloadLocation": "https://registry.npmjs.org/expo-localization/-/expo-localization-58.0.5.tgz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) expo-localization contributors",
+      "comment": "mobile-npm; scope=runtime-distributed",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/expo-localization@58.0.5"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-mobile-npm-expo-modules-autolinking-58.1.0",
       "name": "expo-modules-autolinking",
       "versionInfo": "58.1.0",
@@ -10666,10 +10684,10 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-mobile-npm-node-forge-1.4.4",
+      "SPDXID": "SPDXRef-mobile-npm-node-forge-1.5.0",
       "name": "node-forge",
-      "versionInfo": "1.4.4",
-      "downloadLocation": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz",
+      "versionInfo": "1.5.0",
+      "downloadLocation": "https://registry.npmjs.org/node-forge/-/node-forge-1.5.0.tgz",
       "filesAnalyzed": false,
       "licenseConcluded": "(BSD-3-Clause OR GPL-2.0)",
       "licenseDeclared": "(BSD-3-Clause OR GPL-2.0)",
@@ -10679,7 +10697,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/node-forge@1.4.4"
+          "referenceLocator": "pkg:npm/node-forge@1.5.0"
         }
       ]
     },
@@ -12264,6 +12282,24 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:npm/restore-cursor@2.0.0"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-mobile-npm-rtl-detect-1.1.2",
+      "name": "rtl-detect",
+      "versionInfo": "1.1.2",
+      "downloadLocation": "https://registry.npmjs.org/rtl-detect/-/rtl-detect-1.1.2.tgz",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "Copyright (c) rtl-detect contributors",
+      "comment": "mobile-npm; scope=runtime-distributed",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/rtl-detect@1.1.2"
         }
       ]
     },
@@ -18384,6 +18420,11 @@
     {
       "spdxElementId": "SPDXRef-Root-lirune-ios",
       "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-mobile-npm-expo-localization-58.0.5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-lirune-ios",
+      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-mobile-npm-expo-modules-autolinking-58.1.0"
     },
     {
@@ -19349,7 +19390,7 @@
     {
       "spdxElementId": "SPDXRef-Root-lirune-ios",
       "relationshipType": "BUILD_TOOL_OF",
-      "relatedSpdxElement": "SPDXRef-mobile-npm-node-forge-1.4.4"
+      "relatedSpdxElement": "SPDXRef-mobile-npm-node-forge-1.5.0"
     },
     {
       "spdxElementId": "SPDXRef-Root-lirune-ios",
@@ -19790,6 +19831,11 @@
       "spdxElementId": "SPDXRef-Root-lirune-ios",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-mobile-npm-restore-cursor-2.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Root-lirune-ios",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-mobile-npm-rtl-detect-1.1.2"
     },
     {
       "spdxElementId": "SPDXRef-Root-lirune-ios",
