@@ -16,39 +16,39 @@ const OUT_FILE = path.resolve(__dirname, '../src/data/releases.json');
 const VERIFIED_FALLBACK = {
   lastUpdated: new Date().toISOString(),
   windows: {
-    version: "6.2.2",
-    tag: "v6.2.2",
-    name: "Lirune Reader 6.2.2 — Windows Release",
-    releaseDate: "2026-12-28",
-    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.2.2",
-    installerUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.2.2/Lirune.Reader-6.2.2-Setup.exe",
-    installerFilename: "Lirune.Reader-6.2.2-Setup.exe",
+    version: "6.2.3",
+    tag: "v6.2.3",
+    name: "Lirune Reader 6.2.3 — Windows Security Release",
+    releaseDate: "2026-12-30",
+    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.2.3",
+    installerUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.2.3/Lirune.Reader-6.2.3-Setup.exe",
+    installerFilename: "Lirune.Reader-6.2.3-Setup.exe",
     appxUrl: "",
     appxFilename: "",
-    sha256: "a10b155a23a192b89a82d67f0292e326100f16dff48e12a4f76e5160b00049af",
+    sha256: "ec19f1e6687936c5826e1a2bcc9a5427458df298192357e1bb1ef97757d5a7ce",
     appxSha256: "",
     requirements: "Windows 10 / 11 (64-bit)",
     storeId: "9PDNFZ146HDX",
     storeUrl: "https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US",
     highlights: [
-      "Inline collections filter beside All, accessible collection checklists, and idle-hidden scroll-border shading",
-      "Centered standalone image viewer, pinned library controls, and spacing before question greetings",
-      "Minimized/warm-launch external open serialization and zero open Dependabot, CodeQL, or secret alerts"
+      "Enabled production Electron security fuses (RunAsNode, NODE_OPTIONS, inspect CLI, embedded ASAR integrity, OnlyLoadAppFromAsar)",
+      "Hardened CSP, external URL confirmation/validation, CSS/style & SVG/HTML sanitization, ID namespacing, and safe Launch-Lirune.bat quoting",
+      "Resolved GitHub Dependabot/CodeQL alerts with zero open security findings"
     ]
   },
   android: {
-    version: "5.2.2",
-    tag: "android-v5.2.2",
-    name: "Lirune Reader Android 5.2.2 — Release",
-    releaseDate: "2026-12-28",
-    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.2.2",
-    apkUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.2.2/Lirune-Reader-v5.2.2-release.apk",
-    apkFilename: "Lirune-Reader-v5.2.2-release.apk",
-    sha256: "02a33508b0ed6f91fd065224e04cdb7ae1f44b29086742169adf7e6aa9084f49",
+    version: "5.2.3",
+    tag: "android-v5.2.3",
+    name: "Lirune Reader Android 5.2.3 — Security Release",
+    releaseDate: "2026-12-30",
+    releaseUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.2.3",
+    apkUrl: "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.2.3/Lirune-Reader-v5.2.3-release.apk",
+    apkFilename: "Lirune-Reader-v5.2.3-release.apk",
+    sha256: "9f656a07fbb6f77764c8e178d2694403cd304200b0d58bc63802fe52f5b7850b",
     requirements: "Android 7.0 (Nougat) or higher",
     highlights: [
-      "Minimized warm-launch external document switching fix and dedicated Collections view with rename",
-      "Responsive reader controls overflow menu, unobstructed selection/Define bar, and >= 48dp touch targets",
+      "Stripped SVG foreignObject elements and normalized control/whitespace in HTML/EPUB sanitizer",
+      "Enforced strict native storage path containment inside app files/cache directories",
       "Signed V2 offline release APK with zero INTERNET permission and zero open security alerts"
     ]
   }

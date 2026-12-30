@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import config from '../../data/config.json';
+import releases from '../../data/releases.json';
 
 const noticesPath = path.resolve(process.cwd(), 'public/legal/THIRD_PARTY_NOTICES.md');
 const rawNotices = fs.existsSync(noticesPath)
@@ -29,7 +30,7 @@ const keyComponents = [
       <a href="/legal" class="back-link">← Back to Legal Hub</a>
       <h1>Third-Party Legal Notices</h1>
       <p>
-        Authoritative attributions reproduced verbatim from the published Windows <code>v6.2.2</code> and Android <code>android-v5.2.2</code> releases alongside per-platform SPDX 2.3 SBOMs (zero <code>NOASSERTION</code> entries). Note: the upstream Windows notice file retains its <code>6.1.1 / 5.1.1</code> snapshot header while current package inventories live in the <code>6.2.2</code> / <code>5.2.2</code> SPDX SBOMs.
+        Authoritative attributions reproduced verbatim from the published Windows <code>{releases.windows.tag}</code> and Android <code>{releases.android.tag}</code> releases alongside per-platform SPDX 2.3 SBOMs (zero <code>NOASSERTION</code> entries). Note: the upstream Windows notice file retains its <code>6.1.1 / 5.1.1</code> snapshot header while current package inventories live in the <code>{releases.windows.version}</code> / <code>{releases.android.version}</code> SPDX SBOMs.
       </p>
       <div class="actions-row">
         <a href="/legal/THIRD_PARTY_NOTICES.md" class="btn btn-primary">Download Release Notices (.md)</a>

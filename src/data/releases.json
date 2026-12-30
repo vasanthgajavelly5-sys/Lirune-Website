@@ -1,48 +1,44 @@
 {
-  "lastUpdated": "2026-12-28T19:37:45.579Z",
+  "lastUpdated": "2026-12-30T06:44:56.626Z",
   "windows": {
-    "version": "6.2.2",
-    "tag": "v6.2.2",
-    "name": "Lirune Reader 6.2.2 — Windows Release",
-    "releaseDate": "2026-12-28",
+    "version": "6.2.3",
+    "tag": "v6.2.3",
+    "name": "Lirune Reader 6.2.3 — Windows Security Release",
+    "releaseDate": "2026-12-30",
     "fileSize": "125.6 MB",
-    "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.2.2",
-    "installerUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.2.2/Lirune.Reader-6.2.2-Setup.exe",
-    "installerFilename": "Lirune.Reader-6.2.2-Setup.exe",
+    "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/v6.2.3",
+    "installerUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/v6.2.3/Lirune.Reader-6.2.3-Setup.exe",
+    "installerFilename": "Lirune.Reader-6.2.3-Setup.exe",
     "appxUrl": "",
     "appxFilename": "",
-    "sha256": "a10b155a23a192b89a82d67f0292e326100f16dff48e12a4f76e5160b00049af",
+    "sha256": "ec19f1e6687936c5826e1a2bcc9a5427458df298192357e1bb1ef97757d5a7ce",
     "appxSha256": "",
     "requirements": "Windows 10 / 11 (64-bit)",
     "storeId": "9PDNFZ146HDX",
     "storeUrl": "https://apps.microsoft.com/detail/9PDNFZ146HDX?gl=IN&hl=en-US",
     "highlights": [
-      "Inline Collections Filter, Accessible Checklists & Scroll-Border Shading: Kept #collection-select (All collections) directly beside #filter-select (All) inside .library-search-row (index.html, js/library.js), upgraded #add-to-collection-list to use semantic <label><input type=\"checkbox\"> rows, and added idle-hidden scroll-border shading at Library and modal scroll borders (css/library.css, css/components.css).",
-      "Standalone Image Viewer Centering: Styled .image-host and .image-viewport in css/reader.css so standalone raster/SVG images (PNG, JPG, WebP, TIFF, BMP, GIF, AVIF, HEIC/HEIF, SVG) render centered cleanly within the reading viewport.",
-      "Pinned Library Controls, Recovery & Greeting Spacing: Pinned #library-greeting and .library-search-row above scrollable #lib-content (css/library.css), improved empty search vs. filter recovery (Clear search focuses search input; Show all books resets filters), and added clean spacing before ? across question greetings (shared/greeting.js).",
-      "Minimized / Warm-Launch External Open Fix: Serialized OS file opens via externalOpenQueue (js/library.js), exited Reader cleanly when opening external archives from Explorer, and stopped ReadAloud + unloaded previous per-book settings on openDirectReader (js/app.js).",
-      "Prefixed OPF Cover Fallback & Clean Errors: Added extractEpubFallbackCover() (js/library.js) so <ns0:package> / <ns0:item> EPUB covers resolve when epub.js returns null, and added Utils.friendlyError (js/utils.js) so error toasts avoid leaking raw stack traces.",
-      "Security & Compliance Hardening: Resolved all CodeQL static-analysis findings across desktop/shared modules (main.js, shared/archiveIndex.js, shared/pptxCanvas.js, js/library/coverPreview.js) and test suites, with 0 open Dependabot, Code Scanning, or Secret Scanning alerts."
+      "Production Electron Security Fuses (package.json, build.electronFuses): Disabled RunAsNode, EnableNodeOptionsEnvironmentVariable, and EnableNodeCliInspectArguments, and enabled EnableEmbeddedAsarIntegrityValidation and OnlyLoadAppFromAsar across both NSIS and Microsoft Store APPX builds (GrantFileProtocolExtraPrivileges retained for loadFile + local ESM/workers). Verified via @electron/fuses read and controlled negative tests.",
+      "CSP & External Navigation Controls (main.js): Removed 'unsafe-eval' from HTTP/meta CSP enforcement (script-src 'self', keeping worker-src 'self' blob:) and consolidated setWindowOpenHandler and shell:open-external onto openValidatedExternalUrl() with strict pre-trim control-char/backslash rejection, http:/https: scheme validation (no userinfo), and user confirmation.",
+      "Document & Library HTML/CSS/ID Hardening (js/library.js, js/reader/documentAdapter.js): Replaced live-DOM parsing in stripHTML() with inert DOMParser, decoded CSS escapes in sanitizeInlineStyle() while blocking url()/image-set()/expression()/behavior:/@import/fixed-sticky positioning, normalized href/src scheme inputs, and namespaced untrusted document IDs (doc-...) + fragment links.",
+      "Launcher Hardening (Launch-Lirune.bat): Added setlocal DisableDelayedExpansion and quoted argument accumulation to block command injection across paths containing shell metacharacters.",
+      "Zero Open Alerts: Verified 0 open Dependabot, CodeQL Code Scanning, and Secret Scanning alerts."
     ]
   },
   "android": {
-    "version": "5.2.2",
-    "tag": "android-v5.2.2",
-    "name": "Lirune Reader Android 5.2.2 — Release",
-    "releaseDate": "2026-12-28",
+    "version": "5.2.3",
+    "tag": "android-v5.2.3",
+    "name": "Lirune Reader Android 5.2.3 — Security Release",
+    "releaseDate": "2026-12-30",
     "fileSize": "67.5 MB",
-    "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.2.2",
-    "apkUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.2.2/Lirune-Reader-v5.2.2-release.apk",
-    "apkFilename": "Lirune-Reader-v5.2.2-release.apk",
-    "sha256": "02a33508b0ed6f91fd065224e04cdb7ae1f44b29086742169adf7e6aa9084f49",
+    "releaseUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/tag/android-v5.2.3",
+    "apkUrl": "https://github.com/vasanthgajavelly5-sys/Lirune/releases/download/android-v5.2.3/Lirune-Reader-v5.2.3-release.apk",
+    "apkFilename": "Lirune-Reader-v5.2.3-release.apk",
+    "sha256": "9f656a07fbb6f77764c8e178d2694403cd304200b0d58bc63802fe52f5b7850b",
     "requirements": "Android 7.0 (Nougat) or higher",
     "highlights": [
-      "Minimized Warm-Launch Document Switching Fix: Added mobile/app/+native-intent.ts (redirectSystemPath) so content:// / file:// intents do not route through +not-found.tsx, serialized incoming URI handling and used router.setParams on active /reader (mobile/app/_layout.tsx), removed the initBook revert loop and waited for resolvedSource matching the active book (mobile/app/reader.tsx), and centralized /sdcard/ -> /storage/emulated/0/ normalization inside FileStorage.toFileUri.",
-      "Dedicated Collection View, Rename & SQLite Foreign-Key Fix: Removed Library collection filter pills (mobile/app/(tabs)/index.tsx), built mobile/app/collection/[id].tsx + CollectionFormModal / CollectionBooksModal, switched SQLiteBookRepository.addBook() to INSERT ... ON CONFLICT(id) DO UPDATE (preserving child FK rows) while filtering stale collectionIds and purging deleted shelf IDs in removeCollection & libraryStore.deleteCollection.",
-      "UX, Touch Targets & Responsive Reader Polish: Added responsive ReaderControls overflow menu, collapsible SettingsSheet disclosures, positioned the selection/highlight action bar cleanly above ReaderControls when controls are visible (mobile/app/reader.tsx), consolidated EmptySearchState / EmptyFilterState inside EmptyState.tsx, ensured >= 48dp touch targets across audited controls, sanitized error messages (toUserErrorMessage), and expanded en/xx/yy strings in mobile/i18n/ui.ts.",
-      "Pinned Library Controls & Folder Cover Extraction Fix: Pinned Search, Category pills, and Sort above SectionList (mobile/app/(tabs)/index.tsx), normalized prefixed OPF tags (<ns0:item>) in MetadataExtractor.ts, preserved fallback covers in FolderCoverService.ts, and kept cover loading active across folders/index.tsx scroll updates.",
-      "About Icon & Scroll-Border Shading Polish: Removed circular orb padding around icon.png in About (mobile/app/(tabs)/about.tsx) and Home Info modal (mobile/app/(tabs)/index.tsx), and added ScrollEdgeFade + native fadingEdgeLength across Library, Folders, Collections, Collection Detail, Settings, About, and CollectionBooksModal.",
-      "Security & Compliance Hardening: Updated node-forge to 1.5.0 (0 open Dependabot alerts), hardened markup/entity handling in MetadataExtractor.ts and file descriptor handling in withLiruneStorage.js, with 0 open CodeQL or Secret Scanning alerts."
+      "HTML & SVG Sanitizer Hardening (mobile/services/security/sanitizeHtml.ts): Added <foreignObject> to REMOVED_CONTENT_TAGS so nested active HTML payloads inside SVG documents are completely purged, and stripped control/whitespace characters after HTML entity decoding in isSafeResource().",
+      "Native Storage Path Confinement (mobile/plugins/native/lirune-storage/LiruneStorageModule.kt): Enforced canonical path resolution (resolveSafeAppStorageTarget) restricting copyContentUriToStorage, createThumbnail, and renderPdfThumbnail strictly within filesDir or cacheDir while rejecting NUL bytes, relative paths, directory traversal, and symlinks.",
+      "Regression Coverage & Zero Open Alerts (mobile/tests/auditSecurity.test.ts): Added unit coverage for SVG <foreignObject> stripping, control-char/entity URL obfuscation, and native path confinement. Verified 0 open Dependabot, CodeQL Code Scanning, and Secret Scanning alerts."
     ]
   }
 }
